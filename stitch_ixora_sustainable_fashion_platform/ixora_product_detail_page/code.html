@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IXORA - Sylvan Silk Dress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c6c7c0",
+                        "outline": "#767872",
+                        "background": "#fff8f4",
+                        "inverse-surface": "#3a2e21",
+                        "on-tertiary-fixed": "#121f0c",
+                        "secondary-fixed-dim": "#dec1af",
+                        "on-primary-container": "#71726e",
+                        "primary-fixed": "#e3e3de",
+                        "on-surface": "#241a0e",
+                        "on-primary-fixed-variant": "#464744",
+                        "on-secondary-container": "#755e50",
+                        "surface-container-high": "#fae5d1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#f8dac8",
+                        "surface-container-low": "#fff1e6",
+                        "secondary": "#705a4c",
+                        "on-background": "#241a0e",
+                        "surface-tint": "#5e5f5b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c7c7c2",
+                        "on-tertiary-container": "#67765d",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#f4dfcb",
+                        "secondary-fixed": "#fbddca",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454742",
+                        "on-primary-fixed": "#1b1c19",
+                        "tertiary-fixed-dim": "#bbccae",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#f9f8f3",
+                        "surface-container-highest": "#f4dfcb",
+                        "tertiary": "#54634b",
+                        "on-tertiary-fixed-variant": "#3d4b34",
+                        "surface": "#fff8f4",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#28180d",
+                        "inverse-primary": "#c7c7c2",
+                        "tertiary-fixed": "#d7e8c9",
+                        "on-secondary-fixed-variant": "#574335",
+                        "inverse-on-surface": "#ffeedf",
+                        "error": "#ba1a1a",
+                        "primary": "#5e5f5b",
+                        "tertiary-container": "#ecfdde",
+                        "surface-dim": "#ebd7c3",
+                        "surface-container": "#ffead7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "quote": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Minimalist Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dec1af;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #705a4c;
+        }
+        
+        /* Fade in animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Swatch active state */
+        .swatch-active {
+            outline: 1px solid #241a0e;
+            outline-offset: 2px;
+        }
+        
+        /* Hide scrollbar for thumbnail strip but allow scroll */
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky bg-background border-b border-outline-variant/30 z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-on-surface hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Home</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Gallery</a>
+<a class="font-body-lg text-body-lg text-on-surface border-b-2 border-secondary pb-1" href="#">Explore</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">New Trending</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Customize</a>
+</div>
+<!-- Brand Logo -->
+<a class="flex-shrink-0 flex items-center justify-center" href="#">
+<img alt="IXORA Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+</a>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-6">
+<button class="text-on-surface hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="text-on-surface hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out relative">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-surface-tint text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+<button class="hidden md:block text-on-surface hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-16">
+<!-- Left Column: Imagery (7 columns) -->
+<div class="lg:col-span-7 flex flex-col-reverse lg:flex-row gap-4 lg:gap-6 h-full">
+<!-- Thumbnail Strip -->
+<div class="flex lg:flex-col gap-4 overflow-x-auto lg:overflow-y-auto hide-scroll lg:w-24 shrink-0">
+<button class="relative w-20 h-24 lg:w-full lg:h-32 shrink-0 border border-outline-variant focus:outline-none focus:border-secondary transition-colors overflow-hidden rounded">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up detail shot of luxurious ivory silk fabric draping softly. High-end fashion editorial style lighting, highlighting the texture and sheen of the material. Warm, minimal studio setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbJhmLl9BEbvnc2aopOr_QkJtORnUpK5nCooTquqY9J-hWJzupskytYNjGOfcc14KjNLQkf5LKMDlveNvepGE2xRtBWsg6nlxD-sz_OM9AGw16Mmz4pd0ISpznfo1BoZtJX5Oxs5fqa9ids5_wkfuR1lxDw4zO_lk9JCMBHSQ70uKvma-woWROR9hDap4Mj3kLbzFUSyVYZyww33sRtGxLHWtLnor1GQW4-a8GjrzOerNtudVIaTSo3w')"></div>
+</button>
+<button class="relative w-20 h-24 lg:w-full lg:h-32 shrink-0 border border-transparent hover:border-outline-variant focus:outline-none transition-colors overflow-hidden rounded opacity-70 hover:opacity-100">
+<div class="w-full h-full bg-cover bg-center" data-alt="Fashion model wearing a flowing ivory silk dress, walking elegantly in a minimalist architectural space. High fashion editorial, soft natural lighting casting gentle shadows, conveying calm luxury." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQUxE_TNiRL2nDIpLiWmnVd5wlGiLZikaMKoTQGSDXKwWXpaU65FDHvEcXD1C40GrPuSYqbjxRddSlraQWFjUPaYgVktGlppr10fj0-aODRSUoWgs3PTuj_JdSBOlDPxbMZ-ey5U5NoM_RBYd4st1RuDZviBhufsGwmGTelWahtJNtb9-l_P17086l63igCX5usr45JfQkPF3RNGSrcT8n6x5jsG45BozCNx7yZHRQu7Z5bzvZrxgNtA')"></div>
+</button>
+<button class="relative w-20 h-24 lg:w-full lg:h-32 shrink-0 border border-transparent hover:border-outline-variant focus:outline-none transition-colors overflow-hidden rounded opacity-70 hover:opacity-100">
+<div class="w-full h-full bg-cover bg-center" data-alt="Back detail of an elegant silk dress worn by a model. Thin delicate straps and a low back design. Premium editorial photography, warm earthy tones, sophisticated minimalist aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9TF94EBK4ChzTOa77g_ZfY7aMagsujb4oCmHYLS_lk8-oOWUxu5PAnoKKZgrsQSMKl4aGQtMx1UGVu0H8do4ILkMQd19QkauM6DcpsoHJV9lKj1npgj9xBFc43yJ51ScV9D13s2aWuUoynIpzTiquEKP7Zkx2ylDkbRg76RJI0jg91JKU5LYNXBuVkbVWq3OXGi9HLJssa571ekhWiQ02l6qd-3fwmzSWTUt_KznOazugqoQFqS0pMQ')"></div>
+</button>
+<button class="relative w-20 h-24 lg:w-full lg:h-32 shrink-0 border border-transparent hover:border-outline-variant focus:outline-none transition-colors overflow-hidden rounded opacity-70 hover:opacity-100">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up of a sustainable fashion garment label on ivory silk fabric. Minimalist typography, conveying high-end organic luxury. Soft, diffused lighting, shallow depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbgYSGX75tf1cprocSY51TZ4_0Tf13GE9-9zL94t8APqPMQglBr9_dFDPHjuZvi85IXSb8hmy_eN9-Kg1Le3XTOaPQmEwWaDsdCWPpyBsYFdHjN8WI6s2_7M_zBF7K7tccLOk_5OGubdoI7161TRqmJoW_LdrVPgESGCBXhNgIVFVbRyY_Pc4C5t5EPJaha5lBEidB-79mgmg9HAjwwJlOXFakZEzYAfLn74rTf1EiOon0FkGAIvqBhQ')"></div>
+</button>
+</div>
+<!-- Main Hero Image -->
+<div class="relative w-full aspect-[4/5] lg:aspect-[2/3] bg-surface-container-low overflow-hidden rounded group cursor-crosshair">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-[10s] group-hover:scale-105" data-alt="Full length front shot of a fashion model wearing the Sylvan Silk Dress in a pristine, minimalist studio. The dress is a fluid, organic ivory silk. Soft ambient lighting, editorial calm luxury aesthetic, expansive negative space." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdj1iwQzQkMFp5sen7O2vJ4u0bZ7DUvOMJPgnAMo2HisPNM2bXf-xz357P7pMloiQFzGsqBkKcKdji06i6zblL0BSB5v-PnoF0MbzPwfNbXxMakgt_idvkX-QIEa6YhNzC5WrW017p3S7eJ5JAe9Z6hbidiXTRytIJgVU5nSNNROXJLBWpSpJDLAenJW3vawwHe2hGtPKbOoDidO6jq83GBAf0Pm-Fqxlv1F14tDC1EbP6sfIzxJ_oTw')"></div>
+<!-- Zoom Indicator -->
+<div class="absolute bottom-6 right-6 bg-surface/80 backdrop-blur-sm p-3 rounded-full shadow-sm text-on-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Product Details (5 columns) -->
+<div class="lg:col-span-5 flex flex-col pt-8 lg:pt-0 fade-in" style="animation-delay: 0.1s;">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Dresses</a>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-on-surface">Evening</span>
+</div>
+<!-- Title & Price -->
+<div class="mb-8">
+<h1 class="font-headline-lg lg:font-display-lg text-headline-lg lg:text-display-lg text-on-surface mb-2">Sylvan Silk Dress</h1>
+<div class="flex items-center justify-between">
+<span class="font-body-lg text-body-lg text-secondary-fixed-dim">$495.00</span>
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<div class="flex text-on-surface">
+<span class="material-symbols-outlined filled-icon text-[16px]" data-icon="star">star</span>
+<span class="material-symbols-outlined filled-icon text-[16px]" data-icon="star">star</span>
+<span class="material-symbols-outlined filled-icon text-[16px]" data-icon="star">star</span>
+<span class="material-symbols-outlined filled-icon text-[16px]" data-icon="star">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_half">star_half</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant ml-2">(42)</span>
+</div>
+</div>
+</div>
+<div class="w-full h-px bg-outline-variant/30 mb-8"></div>
+<!-- Color Selection -->
+<div class="mb-8">
+<div class="flex justify-between items-end mb-4">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">Color</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Ivory Ash</span>
+</div>
+<div class="flex gap-4">
+<button aria-label="Ivory Ash" class="w-8 h-8 rounded-full bg-[#F5F5F0] swatch-active transition-all"></button>
+<button aria-label="Midnight" class="w-8 h-8 rounded-full bg-[#2C2C2A] border border-outline-variant hover:outline hover:outline-1 hover:outline-outline-variant hover:outline-offset-2 transition-all"></button>
+<button aria-label="Earthy Rust" class="w-8 h-8 rounded-full bg-[#A38A75] border border-outline-variant hover:outline hover:outline-1 hover:outline-outline-variant hover:outline-offset-2 transition-all"></button>
+</div>
+</div>
+<!-- Size Selection -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-4">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">Size</span>
+<button class="font-body-md text-body-md text-secondary-fixed-dim hover:text-on-surface underline underline-offset-4 decoration-1 transition-colors">Size Guide</button>
+</div>
+<div class="grid grid-cols-5 gap-3">
+<button class="py-3 border border-outline-variant text-on-surface-variant font-body-md hover:border-on-surface hover:text-on-surface transition-colors rounded">XS</button>
+<button class="py-3 border border-on-surface bg-surface-container-low text-on-surface font-body-md transition-colors rounded">S</button>
+<button class="py-3 border border-outline-variant text-on-surface-variant font-body-md hover:border-on-surface hover:text-on-surface transition-colors rounded">M</button>
+<button class="py-3 border border-outline-variant text-on-surface-variant font-body-md hover:border-on-surface hover:text-on-surface transition-colors rounded">L</button>
+<button class="py-3 border border-outline-variant/30 text-outline-variant font-body-md cursor-not-allowed rounded relative overflow-hidden">
+                            XL
+                            <div class="absolute inset-0 w-full h-full flex items-center justify-center">
+<div class="w-[140%] h-px bg-outline-variant/50 transform rotate-45"></div>
+</div>
+</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 mb-12">
+<button class="w-full bg-[#1b1c19] text-on-primary py-5 font-label-caps text-label-caps uppercase tracking-widest hover:bg-[#3a2e21] transition-colors rounded-sm flex items-center justify-center gap-2">
+                        Add to Bag
+                    </button>
+<div class="flex gap-4">
+<button class="flex-1 border border-outline-variant text-on-surface py-4 font-label-caps text-label-caps uppercase tracking-widest hover:border-on-surface transition-colors rounded-sm">
+                            Buy Now
+                        </button>
+<button class="w-14 border border-outline-variant text-on-surface flex items-center justify-center hover:border-on-surface transition-colors rounded-sm">
+<span class="material-symbols-outlined" data-icon="favorite_border">favorite_border</span>
+</button>
+</div>
+</div>
+<!-- Details Accordion -->
+<div class="border-t border-outline-variant/30">
+<!-- Description Tab -->
+<div class="border-b border-outline-variant/30 group">
+<button class="w-full py-6 flex justify-between items-center focus:outline-none text-left" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-md text-[20px] text-on-surface">Description</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform group-hover:text-on-surface" data-icon="add">add</span>
+</button>
+<div class="pb-6 font-body-md text-body-md text-on-surface-variant leading-relaxed hidden">
+<p>Crafted from 100% peace silk, the Sylvan Dress embodies fluid elegance. Its bias-cut silhouette drapes effortlessly across the form, while delicate straps and a low scooped back offer a refined, minimalist aesthetic. Designed to transcend seasons, it is a versatile piece for evening wear or elevated daytime layering.</p>
+</div>
+</div>
+<!-- Fabric Details Tab -->
+<div class="border-b border-outline-variant/30 group">
+<button class="w-full py-6 flex justify-between items-center focus:outline-none text-left" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-md text-[20px] text-on-surface">Fabric &amp; Sustainability</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform group-hover:text-on-surface" data-icon="add">add</span>
+</button>
+<div class="pb-6 font-body-md text-body-md text-on-surface-variant leading-relaxed hidden">
+<ul class="list-disc pl-5 space-y-2">
+<li>100% Organic Peace Silk, harvested without harm to the silkworms.</li>
+<li>Dyed using closed-loop, non-toxic botanical dyes.</li>
+<li>Manufactured in our audited, fair-trade facility in Italy.</li>
+<li>Carbon-neutral shipping guaranteed.</li>
+</ul>
+</div>
+</div>
+<!-- Care Tab -->
+<div class="border-b border-outline-variant/30 group">
+<button class="w-full py-6 flex justify-between items-center focus:outline-none text-left" onclick="this.nextElementSibling.classList.toggle('hidden')">
+<span class="font-headline-md text-[20px] text-on-surface">Care Instructions</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform group-hover:text-on-surface" data-icon="add">add</span>
+</button>
+<div class="pb-6 font-body-md text-body-md text-on-surface-variant leading-relaxed hidden">
+<p>To preserve the delicate nature of the silk, we recommend dry cleaning only using eco-friendly services. Store flat or hung on padded hangers. Avoid prolonged exposure to direct sunlight.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface-container-low text-secondary">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-20 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2 flex flex-col gap-6">
+<a class="font-display-lg text-headline-md text-on-surface tracking-widest" href="#">IXORA</a>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                     Sustainable Elegance. Crafting luxury pieces with an organic, grounded warmth and uncompromising ethical standards.
+                 </p>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+</div>
+</div>
+<div class="w-full border-t border-outline-variant/20 px-margin-mobile md:px-margin-desktop py-6 text-center md:text-left max-w-container-max mx-auto">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 IXORA Sustainable Elegance. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

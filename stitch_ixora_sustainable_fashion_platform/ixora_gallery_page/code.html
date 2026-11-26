@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IXORA - Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c6c7c0",
+                        "outline": "#767872",
+                        "background": "#fff8f4",
+                        "inverse-surface": "#3a2e21",
+                        "on-tertiary-fixed": "#121f0c",
+                        "secondary-fixed-dim": "#dec1af",
+                        "on-primary-container": "#71726e",
+                        "primary-fixed": "#e3e3de",
+                        "on-surface": "#241a0e",
+                        "on-primary-fixed-variant": "#464744",
+                        "on-secondary-container": "#755e50",
+                        "surface-container-high": "#fae5d1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#f8dac8",
+                        "surface-container-low": "#fff1e6",
+                        "secondary": "#705a4c",
+                        "on-background": "#241a0e",
+                        "surface-tint": "#5e5f5b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c7c7c2",
+                        "on-tertiary-container": "#67765d",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#f4dfcb",
+                        "secondary-fixed": "#fbddca",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454742",
+                        "on-primary-fixed": "#1b1c19",
+                        "tertiary-fixed-dim": "#bbccae",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#f9f8f3",
+                        "surface-container-highest": "#f4dfcb",
+                        "tertiary": "#54634b",
+                        "on-tertiary-fixed-variant": "#3d4b34",
+                        "surface": "#fff8f4",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#28180d",
+                        "inverse-primary": "#c7c7c2",
+                        "tertiary-fixed": "#d7e8c9",
+                        "on-secondary-fixed-variant": "#574335",
+                        "inverse-on-surface": "#ffeedf",
+                        "error": "#ba1a1a",
+                        "primary": "#5e5f5b",
+                        "tertiary-container": "#ecfdde",
+                        "surface-dim": "#ebd7c3",
+                        "surface-container": "#ffead7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "quote": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        
+        .overlay-content {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .masonry-item:hover .overlay-content {
+            opacity: 1;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg antialiased">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-background border-b border-outline-variant/30 z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<!-- Mobile Menu Icon (Placeholder for interaction) -->
+<button class="md:hidden text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-body-lg text-body-lg cursor-pointer transition-all duration-500 ease-in-out" href="#">Home</a>
+<a class="text-on-surface border-b-2 border-secondary pb-1 font-body-lg text-body-lg cursor-pointer transition-all duration-500 ease-in-out" href="#">Gallery</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-body-lg text-body-lg cursor-pointer transition-all duration-500 ease-in-out" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-body-lg text-body-lg cursor-pointer transition-all duration-500 ease-in-out" href="#">New Trending</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 font-body-lg text-body-lg cursor-pointer transition-all duration-500 ease-in-out" href="#">Customize</a>
+</nav>
+<!-- Brand Logo -->
+<div class="flex-shrink-0 cursor-pointer">
+<img alt="IXORA Logo" class="h-12 w-12 object-contain mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-6">
+<button class="text-primary hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="text-primary hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+<button class="text-primary hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Header -->
+<section class="text-center mb-16 md:mb-24">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6">Gallery</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Explore our latest collections blending high-fashion sophistication with sustainable elegance. Discover inspiration for your next look.</p>
+</section>
+<!-- Category Filters -->
+<section class="mb-12 md:mb-16">
+<div class="flex overflow-x-auto hide-scrollbar gap-4 md:gap-8 justify-start md:justify-center pb-4">
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 bg-surface-container-high rounded-sm text-on-surface transition-colors">All</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Ethnic</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Formal</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Western</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Party Wear</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Casual</button>
+<button class="flex-shrink-0 font-label-caps text-label-caps uppercase tracking-widest px-4 py-2 border border-transparent hover:border-outline-variant text-on-surface-variant hover:text-on-surface transition-colors">Sustainable Fashion</button>
+</div>
+</section>
+<!-- Masonry Grid -->
+<section class="masonry-grid">
+<!-- Item 1 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A striking high-fashion editorial portrait of a woman wearing an elegant, sustainable flowing gown in a minimalist, sunlit studio setting. The lighting is soft and natural, emphasizing the organic texture of the premium fabric against a pristine white background. The aesthetic is sophisticated, calm luxury, reflecting a light-mode editorial design language with deep brown accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS3h7V-VTCK88tz1jWHWK8u7rHucI1V9mlz0YFs42P5YUpd0NwMnCk0Ym25StQWpwMCKkfjS936QYZFHrG-aBq9S_a6Lr7afczs16men21aR8gN3vtR1n2InbZWQ_VtRO19-6GrPSglOhMruN7Rb4HP0qhvDVgdCnen68fjeUvyfECxl7HAPO4xLfnLKLoUBRhLnUqXv5oBFxbdZVLWuBOfFscAeumKdYj9M3Q7NqUds2nwZxyizwc8A"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A curated flat lay of luxury sustainable accessories on a smooth ivory surface. Features include a structured minimalist handbag, delicate gold jewelry, and a textured silk scarf in muted earth tones. The lighting is bright and crisp, casting soft, elongated shadows that add depth to the serene, editorial-style composition. The overall mood is grounded, warm, and highly intentional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOVoFUY-PWru7ZDfbVmH5Z7N5FglIP01UN0wUE17VD6mg8Xhu3yQ__dhBVb3R2Zm-HLKfbWz1Ru_T4o8fvJRgVIH9R2bOX05TcF45S4-4s-EZJ9cily1hf_PRWDrkVkDL2CnXVsOuFznhh7I-eRPQmoIJUrirnr97dKhUZN9QotbgK4KrMSkM9s-JSD9mbGP4nVGnCzQMzdJoZyELIr_QUefzp4J7GIIBwYKJpSIvuh5aMc99772xWjQ"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="Full body shot of a male model wearing a modern, sustainable tailored suit in a neutral beige tone. The setting is a minimalist art gallery with expansive negative space, polished concrete floors, and large windows letting in diffused daylight. The style conveys calm luxury and high-end editorial sophistication, utilizing organic warmth and clean lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6Y5WYeSgargy6SE5mgRIl28QwjLr_-IY1MiKR422D8v1sGh6xvu4irxVcDeiZwLgdt-YywGZsKx-1CEX_V6iq0LRzfoz4cgTF9_qsst97lLtH4xZMEX4c7UZkdVuqANhRChfE7vmnHP6EPRg12ZavuLRLAJ2D4RW8qKRdagHUaZzf5PksYd1ACwFc2_sM5--YQ4v-b3yfLKY8uJp3Tedhgf4MitKJLzxD4d6phOPBwXS6-ZMsagTJIA"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="Close up photography of premium textured knitwear in a champagne tone, highlighting the intricate weave and sustainable organic cotton fibers. The lighting is intimate and warm, casting subtle shadows that emphasize the textile's depth. The visual language is quiet, intentional, and curated, resembling a page from a high-end fashion magazine focusing on material quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBonSLbDyHbfWJUlWy7qogOIc5uKYtC1O9pMCFJA4a-W2SqTZKpvjmNQb3cgH9dZqHfobRf7_QvUFIAbbYg_KoNdhGxKQt7V3LEpQP-mbY2SQ5gsRx6v7DGF15SRBoztxdXy_floY_8lJPvIe9carDLSoqdG4wJfFr1HaOy6AoKOm1Nk43MT15DRpFwpMhxHOvdRif4jLuTVY62Vr4I6U_WxruChdiYZIxh0Y6S9Qvsh8qsNCt4mB0k5Q"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="An ethereal fashion editorial image featuring a model in a voluminous, semi-sheer sustainable silk dress walking through a minimalist desert landscape at golden hour. The warm, low-angle light highlights the fluidity of the fabric and creates a serene, grounded atmosphere. The aesthetic blends high-fashion sophistication with a deep connection to organic nature, utilizing expansive negative space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeCqMMC2MDAnvZKtca3scXnsxr0JlK5wSlPYE-1I6qbPSItrKVRXjEnoPgj_3OhZlaIL8CaN6REaTMrCky6AY6MrWsBPVT_JMX_YjmGJNc_hucv6J8NM6VZ4fLhkHIvNrc-6jTO4POGUIVGEO3-Lr-L28ggu04XP6M-Hj1QHU7QsOdFoFy_cYAkkyH8rX4o3Gg_QuzQrTNKqVwegPwbnteSxE5kiff51KlY5juzCFe25su2GK0BeBPSw"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A sophisticated detail shot of a woman wearing layered, organic linen garments in varying shades of warm beige and ivory. The composition focuses on the subtle interplay of textures and the relaxed, elegant drape of the clothing. The setting is indoors with soft, diffused light, evoking a quiet, digital boutique experience focused on sustainable, timeless style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBybV6JJFEuBOa-ta5DdwfEhl6TbYtW4E1bFp6hG73LzCmQ1DlpoW0mwM98LHeNJh_SWOQcKm4uMjEjlK6UtwDaXbDZ6d6zWrXYKtmIpHWbdWnWkZ8Z3b4BuvF_qent16YOgNFtj35GO_uvZ2ma0865DeEglymXfQScbHpJfvyZBenQgjZWrF_EBKlxptx67mUYCGXWpL_uL8Ruj84nKt9K8NkcdoSNAW1uqe1poYh3Kx1LaK3-Vn0b1g"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+<!-- Item 7 -->
+<div class="masonry-item relative group rounded-sm overflow-hidden bg-surface-container-low cursor-pointer">
+<img class="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105" data-alt="A striking portrait of a diverse model adorned in modern, minimalist ethnic wear made from sustainable materials. The backdrop is a clean, textured cream wall. The styling pairs traditional silhouettes with contemporary, high-end editorial aesthetics. Lighting is focused and dramatic yet soft, capturing the calm luxury and organic warmth central to the brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHoPmqyQvRRaZY9z9sgALlQF1pgea503KQVZEET6aQKHG-1skFGmQZgv-y_kDLZmUw0PzqqzAkJAkJz6PbXv8S9ftyln2L9Q9HdrfnCPhwbU7qGRd1fPqRx5mAWYOjCI5Ui3H7NSRqGpiX6hX7uf818k-woC8TWfDzfxGQ3sQSNksceh4RU-OpzFyyJJCsSs4SDL8y385QnqV1WpI2pnJl9_9pw39Z39PioYoyscsfEpoMRR3s4w5Yqg"/>
+<div class="absolute inset-0 bg-on-surface/20 overlay-content flex flex-col justify-between p-6">
+<div class="flex justify-end gap-3">
+<button aria-label="Like" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Save Look" class="w-10 h-10 rounded-full bg-surface/90 flex items-center justify-center text-on-surface hover:bg-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+<div>
+<button class="w-full py-3 px-6 bg-on-surface text-on-primary font-label-caps text-label-caps uppercase rounded-sm hover:bg-secondary transition-colors">View Product</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Load More -->
+<div class="mt-16 flex justify-center">
+<button class="px-8 py-4 border border-secondary text-secondary font-label-caps text-label-caps uppercase tracking-widest rounded-sm hover:bg-surface-container-low transition-colors duration-300">Load More</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface-container-low">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-20 max-w-container-max mx-auto">
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-headline-md text-on-surface">IXORA</span>
+</div>
+<div class="flex flex-col gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Support</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Shipping</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy</a>
+</div>
+<div class="md:col-span-2 flex flex-col gap-4 justify-end md:items-end">
+<span class="text-secondary font-body-md text-body-md">© 2024 IXORA Sustainable Elegance. All rights reserved.</span>
+</div>
+</div>
+</footer>
+</body></html>

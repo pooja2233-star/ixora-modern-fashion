@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IXORA — Shop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--ivory:#faf6ee;--card:#fffdf8;--ink:#14261f;--emerald:#0f3d2e;--gold:#b8975a;--line:#e4dccb;--muted:#6b7a72;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ivory:#0e1a15;--card:#13231c;--ink:#f3ecdc;--emerald:#d9c08a;--gold:#d9c08a;--line:#254034;--muted:#9db0a5;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:hidden}
+body{background:var(--ivory);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,48px);background:var(--ivory);border-bottom:1px solid var(--line)}
+.brand{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.28em;color:var(--emerald);text-decoration:none;margin-right:auto}
+nav a,.cartbtn{background:none;border:0;color:var(--ink);text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+nav a.on{border-color:var(--gold)}
+nav{display:flex;gap:22px;align-items:center}
+.count{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--emerald);color:var(--ivory);font-size:12px;text-align:center;margin-left:4px}
+main{padding:0 clamp(16px,4vw,48px) 80px;max-width:1280px;margin:auto}
+.hero{padding:56px 0 24px;max-width:640px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--emerald)}
+.hero p{color:var(--muted);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.chip{padding:8px 18px;border:1px solid var(--line);background:none;border-radius:999px}
+.chip.on{background:var(--emerald);border-color:var(--emerald);color:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px}
+.card{background:none;border:0;text-align:left;padding:0}
+.ph{aspect-ratio:3/4;background:var(--line) center/cover;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.card h3{font-size:22px;margin-top:10px;line-height:1.2}
+.card small{color:var(--muted);display:block}
+.price{color:var(--gold);font-weight:500}
+.btn{padding:13px 26px;background:var(--emerald);color:var(--ivory);border:0;letter-spacing:.06em}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn:disabled{opacity:.5}
+.ov{position:fixed;inset:0;background:rgba(10,20,15,.55);z-index:40;display:none}
+.ov.show{display:block}
+.modal{position:absolute;inset:5vh 0 0;margin:auto;width:min(900px,94vw);height:min(640px,90vh);background:var(--card);display:grid;grid-template-columns:1fr 1fr;overflow:auto}
+.modal .ph{aspect-ratio:auto;min-height:260px}
+.modal .info{padding:32px;display:flex;flex-direction:column;gap:14px}
+.modal h2{font-size:34px;line-height:1.1}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sz{min-width:46px;padding:9px;border:1px solid var(--line);background:none}
+.sz.on{border-color:var(--emerald);background:var(--emerald);color:var(--ivory)}
+.x{position:absolute;top:10px;right:14px;z-index:2;background:var(--card);border:0;font-size:28px;line-height:1;width:40px;height:40px}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--card);padding:24px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.line{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.line img{width:70px;height:90px;object-fit:cover;object-position:top}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:4px}
+.qty button{width:30px;height:30px;background:none;border:0}
+.qty span{min-width:26px;text-align:center}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px}
+.tot{display:flex;justify-content:space-between;font-size:20px;margin-top:auto}
+form.f{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select{padding:11px 12px;border:1px solid var(--line);background:var(--card);width:100%}
+.panel{display:grid;grid-template-columns:240px 1fr;gap:40px;padding-top:40px}
+.side{display:grid;gap:4px;align-content:start}
+.side button{text-align:left;padding:11px 14px;background:none;border:0;border-left:2px solid transparent}
+.side button.on{border-color:var(--gold);background:var(--card)}
+.order{border:1px solid var(--line);padding:16px;margin-bottom:14px;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--emerald);color:var(--ivory);padding:12px 22px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+.empty{color:var(--muted);padding:30px 0}
+@media (max-width:720px){.modal{grid-template-columns:1fr;height:92vh}.panel{grid-template-columns:1fr;gap:20px}.side{grid-auto-flow:column;overflow-x:auto}.brand{font-size:24px}header{gap:12px}nav{gap:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+  /* ── Premium Shop Navbar overrides ── */
+  #ixora-shop-nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 0;
+    padding: 0 clamp(16px,4vw,48px);
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 20px rgba(10,20,15,0.06);
+    min-height: 68px;
+  }
+  #ixora-shop-nav .ixn-brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px; letter-spacing: .28em;
+    color: var(--emerald); text-decoration: none;
+    margin-right: auto; font-weight: 500;
+    transition: opacity .2s;
+  }
+  #ixora-shop-nav .ixn-brand:hover { opacity: .75; }
+  #ixora-shop-nav .ixn-links {
+    display: flex; gap: 0; align-items: center;
+  }
+  #ixora-shop-nav .ixn-link {
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    font-family: Jost, system-ui, sans-serif; font-weight: 500;
+    color: var(--ink); text-decoration: none;
+    padding: 24px 16px; border-bottom: 2px solid transparent;
+    transition: color .25s, border-color .25s;
+    position: relative;
+  }
+  #ixora-shop-nav .ixn-link:hover,
+  #ixora-shop-nav .ixn-link.on { color: var(--emerald); border-color: var(--gold); }
+  #ixora-shop-nav .ixn-actions {
+    display: flex; align-items: center; gap: 6px; margin-left: 18px;
+  }
+  #ixora-shop-nav .ixn-btn {
+    background: none; border: 0; cursor: pointer;
+    color: var(--ink); padding: 8px 10px;
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: Jost, system-ui, sans-serif; font-weight: 500;
+    display: flex; align-items: center; gap: 5px;
+    transition: color .2s, opacity .2s;
+  }
+  #ixora-shop-nav .ixn-btn:hover { color: var(--emerald); }
+  #ixora-shop-nav .ixn-cart-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--emerald); color: var(--ivory);
+    padding: 9px 20px; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; font-family: Jost, system-ui, sans-serif;
+    font-weight: 500; border: 0; cursor: pointer;
+    transition: opacity .2s;
+  }
+  #ixora-shop-nav .ixn-cart-pill:hover { opacity: .85; }
+  #ixora-shop-nav .ixn-hamburger {
+    display: none; background: none; border: 0; cursor: pointer;
+    font-size: 26px; color: var(--ink); padding: 6px; margin-left: 8px;
+  }
+  #ixora-mobile-menu {
+    display: none; flex-direction: column;
+    background: var(--ivory); border-bottom: 1px solid var(--line);
+    padding: 12px clamp(16px,4vw,48px) 20px;
+  }
+  #ixora-mobile-menu.open { display: flex; }
+  #ixora-mobile-menu a, #ixora-mobile-menu button {
+    font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+    font-family: Jost, system-ui, sans-serif; color: var(--ink);
+    text-decoration: none; background: none; border: 0;
+    padding: 13px 0; border-bottom: 1px solid var(--line);
+    text-align: left; cursor: pointer; transition: color .2s;
+  }
+  #ixora-mobile-menu a:hover, #ixora-mobile-menu button:hover { color: var(--emerald); }
+  @media (max-width: 768px) {
+    #ixora-shop-nav .ixn-links { display: none; }
+    #ixora-shop-nav .ixn-actions .ixn-btn { display: none; }
+    #ixora-shop-nav .ixn-hamburger { display: block; }
+  }
+</style>
+
+<header id="ixora-shop-nav">
+  <!-- Brand -->
+  <a class="ixn-brand" href="ixora-scroll-animation.html">IXORA</a>
+
+  <!-- Center nav links -->
+  <nav class="ixn-links">
+    <a class="ixn-link" href="ixora-scroll-animation.html">Home</a>
+    <a class="ixn-link on" href="#shop" id="nShop">Shop</a>
+    <a class="ixn-link" href="ixora_explore_page/code.html">Collections</a>
+    <a class="ixn-link" href="ixora_customize_page/code.html">Virtual Try-On</a>
+    <a class="ixn-link" href="#account" id="nAcc">Account</a>
+  </nav>
+
+  <!-- Right actions -->
+  <div class="ixn-actions">
+    <button class="ixn-btn" onclick="location.hash='#account'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Account
+    </button>
+    <button class="ixn-cart-pill" id="openCart" aria-label="Open cart">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Cart <span class="count" id="cnt">0</span>
+    </button>
+    <!-- Mobile hamburger -->
+    <button class="ixn-hamburger" id="shopHamburger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="ixora-mobile-menu">
+  <a href="ixora-scroll-animation.html">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="ixora_explore_page/code.html">Collections</a>
+  <a href="ixora_customize_page/code.html">Virtual Try-On</a>
+  <a href="#account">Account</a>
+  <button id="mobileCartBtn">Cart <span id="mCnt">0</span></button>
+</div>
+
+<main id="view"></main>
+
+<div class="ov" id="pOv"><div class="modal" id="pBox" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="cOv"><aside class="drawer" id="cBox" aria-label="Cart"></aside></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Edit this list to add or change products =====
+   image: path inside public/images/products/   category: any name — filter chips are created automatically */
+const IMG = 'public/images/products/';
+const PRODUCTS = [
+  {id:'p1', name:'Champagne Sharara Set', category:'Ethnic Wear', price:12999, image:'champagne-sharara-set.jpg', sizes:['S','M','L','XL'], desc:'Soft champagne kurta with a sequin-dotted organza dupatta and flared sharara. Light, fluid and made for evening gatherings.'},
+  {id:'p2', name:'Boho Fusion Co-ord', category:'Clothing', price:7499, image:'boho-fusion-coord.jpg', sizes:['S','M','L'], desc:'Ribbed ivory crop top, printed long shrug and wide-leg trousers with border embroidery. Easy to style for the street or a festive day out.'},
+  {id:'p3', name:'Patchwork Floral Lehenga', category:'Ethnic Wear', price:21999, image:'patchwork-lehenga.jpg', sizes:['S','M','L','XL'], desc:'Panelled floral skirt in teal, crimson and gold with an embroidered sage blouse finished with pearl drops.'},
+  {id:'p4', name:'Plum Ombré Suit', category:'Ethnic Wear', price:16999, image:'plum-ombre-suit.jpg', sizes:['S','M','L','XL'], desc:'Plum-to-lilac ombré kurta with hand-set pearl work, flared bottoms and a sheer embellished dupatta.'},
+  {id:'p5', name:'Sage Peplum Lehenga', category:'Ethnic Wear', price:18999, image:'sage-peplum-lehenga.jpg', sizes:['S','M','L'], desc:'Sage peplum top with bell sleeves, ivory floral-embroidered skirt and a tasselled net dupatta. Made for weddings and festive occasions.'},
+  {id:'p6', name:'Ivory Mirrorwork Anarkali', category:'Ethnic Wear', price:19499, image:'ivory-mirrorwork-anarkali.jpg', sizes:['S','M','L','XL'], desc:'Layered ivory anarkali with mirror-work neckline and hem, trailing drape panels and flared cuffs.'},
+  {id:'b1', name:'Be Happy Canvas Tote', category:'Bags', price:1999, image:'be-happy-canvas-tote.jpg', pos:'center', sizes:['One size'], desc:'Cream canvas tote with embroidered cats, leather handles, chain details and a plush charm. Roomy enough for daily essentials.'},
+  {id:'b2', name:'Hand-Tooled Leather Backpack', category:'Bags', price:8999, image:'tooled-leather-backpack.jpg', pos:'center', sizes:['One size'], desc:'Soft blue-grey leather backpack with hand-carved tan leather straps, a buckle closure and tassel detail.'},
+  {id:'b3', name:'Floral Crochet Handbag', category:'Bags', price:2999, image:'floral-crochet-handbag.jpg', pos:'center', sizes:['One size'], desc:'Hand-crocheted beige handbag with an open-weave body, scalloped edge and 3D flower and leaf appliqué.'},
+  {id:'b4', name:'Knotted Rope Handbag', category:'Bags', price:3999, image:'knotted-rope-handbag.jpg', pos:'center', sizes:['One size'], desc:'Cotton rope bag with an interlocking knot design, gold medallion and a soft lined interior.'},
+  {id:'b5', name:'Emerald Leaf Crochet Bag', category:'Bags', price:4499, image:'emerald-leaf-crochet-bag.jpg', pos:'center', sizes:['One size'], desc:'Emerald and ivory crochet bag with a leaf and spiral pattern, gold-tone handle fittings and a tassel charm.'},
+  {id:'b6', name:'Vintage Canvas Backpack', category:'Bags', price:3499, image:'vintage-canvas-backpack.jpg', pos:'center', sizes:['One size'], desc:'Washed brown canvas backpack with leather-trim buckles, front pockets and a drawstring flap.'},
+  {id:'b7', name:'Sculpted Ivory Tote', category:'Bags', price:9499, image:'sculpted-ivory-tote.jpg', pos:'center', sizes:['One size'], desc:'Minimal ivory leather tote with sweeping handles and a gold geometric clasp.'},
+  {id:'b8', name:'Granny Square Triangle Bag', category:'Bags', price:3299, image:'granny-square-triangle-bag.jpg', pos:'center', sizes:['One size'], desc:'Crochet granny-square bag with wooden handles, beads and a tassel. Available in ivory and caramel.'},
+  {id:'b9', name:'Suede Fringe Tote', category:'Bags', price:6499, image:'suede-fringe-tote.jpg', pos:'center', sizes:['One size'], desc:'Brown and teal suede tote with embroidered panel, studs and a long leather fringe.'},
+  {id:'n1', name:'Gold Wave Choker', category:'Necklaces', price:14999, image:'gold-wave-choker.jpg', pos:'center', sizes:['One size'], desc:'Sleek gold choker with flowing double lines and a pavé-set teardrop pendant. Presented in a keepsake box.'},
+  {id:'n2', name:'Rose Gold Blossom Set', category:'Necklaces', price:5999, image:'rose-gold-blossom-set.jpg', pos:'center', sizes:['One size'], desc:'Rose gold necklace with crystal flower and swirl links, with matching drop earrings.'},
+  {id:'n3', name:'Rose Quartz Vine Necklace', category:'Necklaces', price:4499, image:'rose-quartz-vine-necklace.jpg', pos:'center', sizes:['One size'], desc:'Rose gold vine necklace with pink crystal blossoms, seed pearls and a pear-cut pink drop. Matching earrings shown.'},
+  {id:'n4', name:'Pearl Butterfly Drape Necklace', category:'Necklaces', price:4999, image:'pearl-butterfly-drape-necklace.jpg', pos:'center', sizes:['One size'], desc:'Layered gold chains with pearls, crystal leaves, a shell butterfly and a long pearl drop.'},
+  {id:'n5', name:'Blossom and Star Pendant', category:'Necklaces', price:2999, image:'blossom-star-pendant.jpg', pos:'center', sizes:['One size'], desc:'Delicate rose gold chain with pink crystal flowers, a crescent, tiny stars and a rose quartz drop.'},
+  {id:'n6', name:'Sapphire Tiered Choker', category:'Necklaces', price:6499, image:'sapphire-tiered-choker.jpg', pos:'center', sizes:['One size'], desc:'Statement gold choker with draped chains, blue teardrop stones and crystal motifs.'},
+  {id:'n7', name:'Garnet Blossom Choker', category:'Necklaces', price:4299, image:'garnet-blossom-choker.jpg', pos:'center', sizes:['One size'], desc:'Fine gold choker with crystal flowers, garnet-coloured stones and pearl drops, made to pair with festive wear.'},
+  {id:'n8', name:'Lilac Butterfly Choker', category:'Necklaces', price:2499, image:'lilac-butterfly-choker.jpg', pos:'center', sizes:['One size'], desc:'Gold-tone choker with lilac flowers, a crystal butterfly centre and draped chains.'},
+  {id:'r1', name:'Pearl Blossom Bracelet', category:'Bracelets', price:3499, image:'pearl-blossom-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Gold-wire bracelet with carved shell flowers, freshwater pearls and crystal accents. A bridal favourite.'},
+  {id:'r2', name:'Pearl Crystal Drop Bracelet', category:'Bracelets', price:1999, image:'pearl-crystal-drop-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Gold link bracelet set with pearls and crystals, finished with a single pearl drop.'},
+  {id:'r3', name:'Rose Gold Cube Bracelet', category:'Bracelets', price:2799, image:'rose-gold-cube-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Rose gold cube links holding floating crystals, with a toggle clasp.'},
+  {id:'r4', name:'Opal Bead Blossom Bracelet', category:'Bracelets', price:1499, image:'opal-bead-blossom-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Milky opal-style beads with a crystal flower charm and a bead drop. Stretch fit.'},
+  {id:'r5', name:'Golden Charm Bracelet', category:'Bracelets', price:2299, image:'golden-charm-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Gold snake-chain bracelet with enamel flower beads, a crystal butterfly and heart charms.'},
+  {id:'r6', name:'Crystal Vine Bracelet', category:'Bracelets', price:2599, image:'crystal-vine-bracelet.jpg', pos:'center', sizes:['Adjustable'], desc:'Gold vine bracelet with crystal flowers and leaves, with an adjustable chain.'},
+  {id:'f1', name:'Boho Buckle Heels', category:'Footwear', price:3999, image:'boho-buckle-heels.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Pointed-toe kitten heels in woven geometric embroidery with a buckle detail and ankle strap.'},
+  {id:'f2', name:'Sage Vine Mules', category:'Footwear', price:4499, image:'sage-vine-mules.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Sage green mules with hand-finished copper vine embroidery and a sculpted wooden heel.'},
+  {id:'f3', name:'Camel Twist Mules', category:'Footwear', price:1999, image:'camel-twist-mules.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Flat pointed-toe mules in soft camel with a twisted cut-out vamp. Easy everyday luxury.'},
+  {id:'f4', name:'Crystal Satin Mules', category:'Footwear', price:3499, image:'crystal-satin-mules.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Cream satin pointed mules with a crystal leaf ornament and a slim heel.'},
+  {id:'f5', name:'Pleated Mauve Mules', category:'Footwear', price:2499, image:'pleated-mauve-mules.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Mauve pleated satin mules on a faceted block heel.'},
+  {id:'f6', name:'Burgundy Satin Bow Heels', category:'Footwear', price:3299, image:'burgundy-satin-bow-heels.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Burgundy satin kitten-heel slingbacks with a bow on the toe.'},
+  {id:'f7', name:'Patent Bow Slingbacks', category:'Footwear', price:3799, image:'patent-bow-slingbacks.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Glossy burgundy patent slingbacks with a slim heel and a bow detail.'},
+  {id:'f8', name:'Blush Embellished Slingbacks', category:'Footwear', price:5499, image:'blush-embellished-slingbacks.jpg', pos:'center', sizes:['5','6','7','8'], desc:'Blush block-heel slingbacks with floral beadwork and a scalloped edge. Made for weddings and festive occasions.'}
+  /* Add more like this:
+  {id:'p7', name:'Kundan Necklace', category:'Necklaces', price:3499, image:'kundan-necklace.jpg', sizes:['One size'], desc:'...'} */
+];
+
+const $ = s => document.querySelector(s);
+const inr = n => '₹' + n.toLocaleString('en-IN');
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ixora_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ixora_'+k, JSON.stringify(v)); }catch(e){} }
+};
+let cart = store.get('cart', []), orders = store.get('orders', []), profile = store.get('profile', {name:'', email:'', mobile:'', address:''});
+let cat = 'All', tab = 'profile', picked = null;
+const find = id => PRODUCTS.find(p => p.id === id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),1800); }
+function saveCart(){ store.set('cart', cart); $('#cnt').textContent = cart.reduce((a,i)=>a+i.qty,0); }
+const img = p => `<img src="${IMG+p.image}" style="object-position:${p.pos||'top'}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`;
+
+/* ---------- Shop ---------- */
+function shop(){
+  const cats = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+  const list = PRODUCTS.filter(p => cat === 'All' || p.category === cat);
+  $('#view').innerHTML = `
+    <section class="hero"><h1>Sustainable elegance, made to be worn.</h1><p>Browse the collection, pick your size and add it to your cart.</p></section>
+    <div class="chips">${cats.map(c => `<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <div class="grid">${list.map(p => `
+      <button class="card" data-id="${p.id}" aria-label="View ${esc(p.name)}">
+        <div class="ph">${img(p)}</div>
+        <h3>${esc(p.name)}</h3><small>${esc(p.category)}</small><span class="price">${inr(p.price)}</span>
+      </button>`).join('')}</div>`;
+}
+
+/* ---------- Product detail ---------- */
+function openProduct(id){
+  const p = find(id); picked = p.sizes.length === 1 ? p.sizes[0] : null;
+  $('#pBox').innerHTML = `
+    <button class="x" data-close="pOv" aria-label="Close">×</button>
+    <div class="ph">${img(p)}</div>
+    <div class="info">
+      <small>${esc(p.category)}</small><h2>${esc(p.name)}</h2>
+      <div class="price serif" style="font-size:26px">${inr(p.price)}</div>
+      <p>${esc(p.desc)}</p>
+      <div><div style="margin-bottom:6px;color:var(--muted);font-size:14px">Size</div>
+        <div class="sizes">${p.sizes.map(s => `<button class="sz ${s===picked?'on':''}" data-size="${s}">${s}</button>`).join('')}</div></div>
+      <button class="btn" data-add="${p.id}" style="margin-top:auto">Add to cart</button>
+    </div>`;
+  $('#pOv').classList.add('show');
+}
+
+/* ---------- Cart ---------- */
+function drawCart(){
+  const total = cart.reduce((a,i)=>a+find(i.id).price*i.qty,0);
+  $('#cBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:30px">Your cart</h2><button class="x" style="position:static" data-close="cOv" aria-label="Close cart">×</button></div>
+    ${cart.length ? cart.map((i,ix) => { const p=find(i.id); return `
+      <div class="line">${img(p)}<div><strong class="serif" style="font-size:19px">${esc(p.name)}</strong><small style="display:block;color:var(--muted)">Size ${esc(i.size)} · ${inr(p.price)}</small>
+        <div class="qty"><button data-q="${ix}" data-d="-1" aria-label="Decrease">−</button><span>${i.qty}</span><button data-q="${ix}" data-d="1" aria-label="Increase">+</button></div></div>
+        <div style="text-align:right">${inr(p.price*i.qty)}<br><button class="link" data-rm="${ix}">Remove</button></div></div>`; }).join('')
+      : '<p class="empty">Your cart is empty. Pick an outfit from the shop.</p>'}
+    <div class="tot"><span>Total</span><strong>${inr(total)}</strong></div>
+    <button class="btn" data-checkout ${cart.length?'':'disabled'}>Checkout</button>`;
+  saveCart();
+}
+function addToCart(id){
+  const p = find(id);
+  if(!picked){ toast('Choose a size first'); return; }
+  const hit = cart.find(i => i.id===id && i.size===picked);
+  hit ? hit.qty++ : cart.push({id, size:picked, qty:1});
+  saveCart(); drawCart(); $('#pOv').classList.remove('show'); toast(p.name + ' added to cart');
+}
+
+/* ---------- Checkout ---------- */
+function checkout(){
+  $('#cOv').classList.remove('show');
+  const total = cart.reduce((a,i)=>a+find(i.id).price*i.qty,0);
+  $('#view').innerHTML = `<section style="padding-top:40px"><h1 class="serif" style="font-size:44px;margin-bottom:6px">Checkout</h1>
+    <p style="color:var(--muted);margin-bottom:24px">${cart.reduce((a,i)=>a+i.qty,0)} items · ${inr(total)}. This is a demo checkout, no payment is taken.</p>
+    <form class="f" id="coForm">
+      <label>Full name<input name="name" required value="${esc(profile.name)}"></label>
+      <label>Mobile number<input name="mobile" required pattern="[0-9+ ]{10,14}" inputmode="tel" value="${esc(profile.mobile)}"></label>
+      <label>Email<input name="email" type="email" required value="${esc(profile.email)}"></label>
+      <label>Delivery address<input name="address" required value="${esc(profile.address)}"></label>
+      <label>Payment method<select name="pay"><option>Cash on delivery</option><option>UPI (demo)</option><option>Card (demo)</option></select></label>
+      <button class="btn">Place order · ${inr(total)}</button>
+    </form></section>`;
+}
+function placeOrder(f){
+  const d = Object.fromEntries(new FormData(f));
+  profile = {name:d.name, email:d.email, mobile:d.mobile, address:d.address}; store.set('profile', profile);
+  const o = {no:'IX' + Date.now().toString().slice(-6), date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}), pay:d.pay, address:d.address,
+    items:cart.map(i => ({name:find(i.id).name, size:i.size, qty:i.qty, price:find(i.id).price}))};
+  o.total = o.items.reduce((a,i)=>a+i.price*i.qty,0);
+  orders.unshift(o); store.set('orders', orders); cart = []; saveCart(); drawCart();
+  tab = 'orders'; location.hash = '#account'; toast('Order ' + o.no + ' placed');
+}
+
+/* ---------- Profile helpers ---------- */
+function profileIsEmpty(){ return !profile.name && !profile.email && !profile.mobile; }
+
+function validateProfile(d){
+  const errs = [];
+  if(!d.name || d.name.trim().length < 2)
+    errs.push('Full name must be at least 2 characters.');
+  if(!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()))
+    errs.push('Please enter a valid email address.');
+  if(!d.mobile || !/^[+\d][\d\s\-]{8,14}$/.test(d.mobile.trim()))
+    errs.push('Mobile number must be 9–15 digits (numbers, spaces, + or - allowed).');
+  return errs;
+}
+
+function profileFormHTML(mode){
+  // mode: 'create' | 'edit' | 'view'
+  const isView = mode === 'view';
+  const isNew  = mode === 'create';
+  const title  = isNew ? 'Create Your Profile' : isView ? 'Your Profile' : 'Edit Profile';
+  const btnTxt = isNew ? 'Create Profile' : 'Save Profile';
+
+  if(isView && !profileIsEmpty()) return `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+      <h2 class="serif" style="font-size:34px;margin:0">Your Profile</h2>
+      <button class="btn alt" data-tab-action="edit" style="padding:10px 22px;font-size:12px;letter-spacing:.08em">Edit Profile</button>
+    </div>
+    <div style="display:grid;gap:0;border:1px solid var(--line);background:var(--card)">
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+        <span style="padding:14px 18px;color:var(--muted);font-size:13px;border-right:1px solid var(--line);background:var(--ivory)">Full Name</span>
+        <span style="padding:14px 18px;font-weight:500">${esc(profile.name)}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+        <span style="padding:14px 18px;color:var(--muted);font-size:13px;border-right:1px solid var(--line);background:var(--ivory)">Email</span>
+        <span style="padding:14px 18px">${esc(profile.email)}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr;border-bottom:1px solid var(--line)">
+        <span style="padding:14px 18px;color:var(--muted);font-size:13px;border-right:1px solid var(--line);background:var(--ivory)">Mobile</span>
+        <span style="padding:14px 18px">${esc(profile.mobile)}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr">
+        <span style="padding:14px 18px;color:var(--muted);font-size:13px;border-right:1px solid var(--line);background:var(--ivory)">Address</span>
+        <span style="padding:14px 18px">${profile.address ? esc(profile.address) : '<span style="color:var(--muted);font-style:italic">Not set</span>'}</span>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--muted);font-size:13px">
+      ✓ Profile saved — your details are pre-filled at checkout.
+    </p>`;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px">
+      <h2 class="serif" style="font-size:34px;margin:0">${esc(title)}</h2>
+      ${!isNew ? `<button class="btn alt" data-tab-action="view" style="padding:10px 22px;font-size:12px;letter-spacing:.08em">Cancel</button>` : ''}
+    </div>
+    ${isNew ? `<p style="color:var(--muted);margin-bottom:20px;font-size:14px">Fill in your details once — they'll be remembered for checkout.</p>` : ''}
+    <div id="pFormErrors" style="display:none;padding:12px 16px;background:#ffdad6;color:#93000a;font-size:13px;margin-bottom:16px;border-left:3px solid #ba1a1a"></div>
+    <form class="f" id="pForm" novalidate>
+      <label>Full name <span style="color:#ba1a1a">*</span>
+        <input name="name" required minlength="2" autocomplete="name"
+          placeholder="e.g. Priya Sharma"
+          value="${esc(profile.name)}"
+          style="border-color:${profile.name?'var(--line)':'var(--gold)'}">
+      </label>
+      <label>Email address <span style="color:#ba1a1a">*</span>
+        <input name="email" type="email" required autocomplete="email"
+          placeholder="e.g. priya@example.com"
+          value="${esc(profile.email)}"
+          style="border-color:${profile.email?'var(--line)':'var(--gold)'}">
+      </label>
+      <label>Mobile number <span style="color:#ba1a1a">*</span>
+        <input name="mobile" inputmode="tel" required
+          placeholder="e.g. 9876543210"
+          pattern="[+\\d][\\d\\s\\-]{8,14}"
+          value="${esc(profile.mobile)}"
+          style="border-color:${profile.mobile?'var(--line)':'var(--gold)'}">
+      </label>
+      <label>Shipping address <span style="color:var(--muted);font-weight:400;font-size:12px">(optional)</span>
+        <input name="address" autocomplete="street-address"
+          placeholder="House / flat, street, city, PIN"
+          value="${esc(profile.address)}">
+      </label>
+      <button class="btn" type="submit" style="margin-top:8px">${esc(btnTxt)}</button>
+    </form>`;
+}
+
+/* ---------- Account ---------- */
+// 'profileMode' tracks whether we're viewing, editing or creating
+let profileMode = 'view';
+
+function account(){
+  const tabs = {profile:'Profile', orders:'Order history', settings:'Settings'};
+  let body = '';
+  if(tab === 'profile'){
+    const mode = profileIsEmpty() ? 'create' : profileMode;
+    body = profileFormHTML(mode);
+  }
+  if(tab === 'orders') body = `<h2 class="serif" style="font-size:34px;margin-bottom:16px">Order history</h2>` + (orders.length ? orders.map(o => `
+    <div class="order"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><strong>Order ${o.no}</strong><span style="color:var(--muted)">${o.date} · ${esc(o.pay)}</span></div>
+      ${o.items.map(i => `<div style="display:flex;justify-content:space-between;margin-top:6px"><span>${esc(i.name)} · ${esc(i.size)} × ${i.qty}</span><span>${inr(i.price*i.qty)}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><span>Total</span><strong>${inr(o.total)}</strong></div></div>`).join('')
+    : '<p class="empty">No orders yet. Your orders will show up here after checkout.</p>');
+  if(tab === 'settings') body = `<h2 class="serif" style="font-size:34px;margin-bottom:16px">Settings</h2>
+    <form class="f" id="sForm">
+      <label>Theme<select name="theme"><option value="auto">Match my device</option><option value="light">Light</option></select></label>
+      <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="mail" style="width:auto" ${store.get('mail',true)?'checked':''}> Email me about new collections</label>
+      <button class="btn">Save settings</button></form>
+    <p style="margin-top:28px"><button class="btn alt" id="clearData">Delete my saved data</button></p>`;
+  $('#view').innerHTML = `<div class="panel"><div class="side">${Object.entries(tabs).map(([k,v]) => `<button class="${k===tab?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div><div>${body}</div></div>`;
+}
+
+/* ---------- Router + events ---------- */
+function route(){
+  const hash = location.hash || '';
+  const acc = hash === '#account';
+  // Support both old and new nav element IDs
+  const nShop = document.getElementById('nShop');
+  const nAcc  = document.getElementById('nAcc');
+  if (nShop) nShop.classList.toggle('on', !acc);
+  if (nAcc)  nAcc.classList.toggle('on', acc);
+  acc ? account() : shop();
+  window.scrollTo(0,0);
+  if (!acc && hash.startsWith('#product-')) {
+    const pid = hash.slice('#product-'.length);
+    if (find(pid)) openProduct(pid);
+  }
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const t = e.target, q = s => t.closest(s);
+  if(q('[data-cat]')){ cat = q('[data-cat]').dataset.cat; shop(); }
+  else if(q('.card')) openProduct(q('.card').dataset.id);
+  else if(q('[data-size]')){ picked = q('[data-size]').dataset.size; document.querySelectorAll('.sz').forEach(b => b.classList.toggle('on', b.dataset.size===picked)); }
+  else if(q('[data-add]')) addToCart(q('[data-add]').dataset.add);
+  else if(q('[data-close]')) $('#'+q('[data-close]').dataset.close).classList.remove('show');
+  else if(q('#openCart')){ drawCart(); $('#cOv').classList.add('show'); }
+  else if(q('[data-q]')){ const i = cart[+q('[data-q]').dataset.q]; i.qty += +q('[data-q]').dataset.d; if(i.qty<1) cart.splice(+q('[data-q]').dataset.q,1); drawCart(); }
+  else if(q('[data-rm]')){ cart.splice(+q('[data-rm]').dataset.rm,1); drawCart(); }
+  else if(q('[data-checkout]')) checkout();
+  else if(q('[data-tab]')){ tab = q('[data-tab]').dataset.tab; if(tab==='profile') profileMode='view'; account(); }
+  // ── Profile Edit / Cancel / View toggle buttons ──────────────────────────
+  else if(q('[data-tab-action]')){
+    const action = q('[data-tab-action]').dataset.tabAction;
+    profileMode = action; // 'edit' | 'view' | 'create'
+    account();
+  }
+  else if(q('#clearData')){ if(confirm('Delete your profile, cart and orders from this browser?')){ ['cart','orders','profile','mail'].forEach(k => { try{localStorage.removeItem('ixora_'+k)}catch(x){} }); cart=[]; orders=[]; profile={name:'',email:'',mobile:'',address:''}; profileMode='view'; saveCart(); account(); toast('Saved data deleted'); } }
+  else if(t.classList.contains('ov')) t.classList.remove('show');
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if(e.target.id === 'coForm') placeOrder(e.target);
+
+  // ── Profile form: validate → save → switch to view ──────────────────────
+  if(e.target.id === 'pForm'){
+    const d = Object.fromEntries(new FormData(e.target));
+    // Trim all string values
+    Object.keys(d).forEach(k => { if(typeof d[k]==='string') d[k]=d[k].trim(); });
+    const errs = validateProfile(d);
+    const errBox = document.getElementById('pFormErrors');
+    if(errs.length){
+      if(errBox){
+        errBox.style.display = 'block';
+        errBox.innerHTML = errs.map(e => `• ${e}`).join('<br>');
+        errBox.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+      return; // stop — do not save
+    }
+    // All valid → persist
+    profile = { name: d.name, email: d.email, mobile: d.mobile, address: d.address||'' };
+    store.set('profile', profile);
+    profileMode = 'view'; // switch to read-only display
+    account();            // re-render account panel to show saved data
+    toast('✓ Profile saved successfully');
+  }
+
+  if(e.target.id === 'sForm'){ const d = new FormData(e.target); store.set('mail', d.get('mail')==='on'); store.set('theme', d.get('theme')); applyTheme(); toast('Settings saved'); }
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.ov.show').forEach(o => o.classList.remove('show')); });
+function applyTheme(){ document.documentElement.dataset.theme = store.get('theme','auto')==='light' ? 'light' : ''; }
+applyTheme(); saveCart(); route();
+
+  // ── Mobile menu toggle ───────────────────────────────────────────────────
+  const shopHamburger = document.getElementById('shopHamburger');
+  const mobileMenu   = document.getElementById('ixora-mobile-menu');
+  const mobileCartBtn = document.getElementById('mobileCartBtn');
+
+  if (shopHamburger && mobileMenu) {
+    shopHamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      shopHamburger.setAttribute('aria-expanded', isOpen);
+      shopHamburger.textContent = isOpen ? '✕' : '☰';
+    });
+    // Close on nav link click
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        shopHamburger.setAttribute('aria-expanded', false);
+        shopHamburger.textContent = '☰';
+      });
+    });
+  }
+  if (mobileCartBtn) {
+    mobileCartBtn.addEventListener('click', () => {
+      drawCart(); document.getElementById('cOv').classList.add('show');
+      mobileMenu.classList.remove('open');
+    });
+  }
+
+  // ── Sync mobile cart count ───────────────────────────────────────────────
+  const origSaveCart = saveCart;
+  function syncCounts() {
+    const n = cart.reduce((a,i)=>a+i.qty,0);
+    const mc = document.getElementById('mCnt');
+    if (mc) mc.textContent = n;
+  }
+  // patch saveCart to also sync mobile count
+  const _sc = saveCart;
+  window._patchedSaveCart = function() { _sc(); syncCounts(); };
+  syncCounts();
+</script>
+</body>
+</html>

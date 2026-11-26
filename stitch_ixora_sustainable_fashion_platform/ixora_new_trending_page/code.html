@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IXORA - New &amp; Trending</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c6c7c0",
+                        "outline": "#767872",
+                        "background": "#fff8f4",
+                        "inverse-surface": "#3a2e21",
+                        "on-tertiary-fixed": "#121f0c",
+                        "secondary-fixed-dim": "#dec1af",
+                        "on-primary-container": "#71726e",
+                        "primary-fixed": "#e3e3de",
+                        "on-surface": "#241a0e",
+                        "on-primary-fixed-variant": "#464744",
+                        "on-secondary-container": "#755e50",
+                        "surface-container-high": "#fae5d1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#f8dac8",
+                        "surface-container-low": "#fff1e6",
+                        "secondary": "#705a4c",
+                        "on-background": "#241a0e",
+                        "surface-tint": "#5e5f5b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c7c7c2",
+                        "on-tertiary-container": "#67765d",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#f4dfcb",
+                        "secondary-fixed": "#fbddca",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454742",
+                        "on-primary-fixed": "#1b1c19",
+                        "tertiary-fixed-dim": "#bbccae",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#f9f8f3",
+                        "surface-container-highest": "#f4dfcb",
+                        "tertiary": "#54634b",
+                        "on-tertiary-fixed-variant": "#3d4b34",
+                        "surface": "#fff8f4",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#28180d",
+                        "inverse-primary": "#c7c7c2",
+                        "tertiary-fixed": "#d7e8c9",
+                        "on-secondary-fixed-variant": "#574335",
+                        "inverse-on-surface": "#ffeedf",
+                        "error": "#ba1a1a",
+                        "primary": "#5e5f5b",
+                        "tertiary-container": "#ecfdde",
+                        "surface-dim": "#ebd7c3",
+                        "surface-container": "#ffead7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "quote": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-background dark:bg-inverse-surface border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center px-margin-desktop py-6 max-w-container-max mx-auto">
+<!-- Logo -->
+<div class="font-display-lg text-headline-md tracking-widest text-on-surface dark:text-inverse-on-surface flex items-center gap-4">
+<img alt="IXORA Logo" class="w-12 h-12 object-contain rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+<span>IXORA</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-8 font-body-lg text-body-lg">
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out" href="#">Gallery</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out" href="#">Explore</a>
+<a class="text-on-surface dark:text-inverse-on-surface border-b-2 border-secondary pb-1 flex-col hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out" href="#">New Trending</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out" href="#">Customize</a>
+</nav>
+<!-- Trailing Icons & Search -->
+<div class="flex items-center gap-6 text-primary dark:text-inverse-primary">
+<!-- Search Icon placeholder -->
+<button class="hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<button class="hover:opacity-70 transition-opacity cursor-pointer transition-all duration-500 ease-in-out text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+<!-- Mobile Menu Toggle (Placeholder) -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col items-center text-center">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 max-w-3xl">New &amp; Trending</h1>
+<p class="font-quote text-quote text-on-surface-variant max-w-2xl">Discover the latest arrivals and the season's most coveted pieces, curated for sustainable elegance.</p>
+</section>
+<!-- Trending This Week -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20 border-t border-outline-variant/20">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-12">Trending This Week</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A high-fashion editorial shot of a model wearing a structured, oversized linen blazer in natural ivory, standing against a minimalist concrete wall. Soft, natural light highlights the fabric texture. The mood is calm, sophisticated, and sustainable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCULJLrm83_vTLc_w32-T4f2KmRGz0P9Z0ZFK_NQr6ZlVYSgQ68eUAKsQfyEmhn53GMx7DjpWRFOtAdoE9PjzLXciTfIvN2on8xd5leHfHhVqlX2ILpJmCKfff6sv5JMuhixWC2Dx9KHlewptAbRCiqDDOcfBlBUSm1y-PRBfIKDhCKtDFylbct77b_PXZp_CTkrjmndX2ZXrcpkaffmZX2S4dnIwhjUXMSiVX5WwPfwMg126zMtYupMA"/>
+<span class="absolute top-4 left-4 bg-surface text-on-surface font-label-caps text-label-caps px-3 py-1 rounded-full uppercase">Trending</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">The Structured Linen Blazer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Natural Ivory</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">$280</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Close up editorial shot of a draped silk slip dress in a deep burgundy color, catching soft studio light. The fabric flows elegantly, showcasing a luxurious and minimal aesthetic against a dark, warm background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCROYChhkG4zl9sgexeuifchKyXOfXnGTRXCnDX_Hbm4kvle7h2CFXJLY0-2t1NBJNOvBoavDqI4tupQsfRQX8nJYIU_JCvYdHdah7qtcZuA-fU5lbYL7BjF95Gzq2K2salu2Ho6PZ0bgIN3YLdvG1M8_brfe-0y1FvUR4L9HDZisNVRbU-4nIPe6GSq15l6T1RRmHeWvyjpqc3WLJcX7TXraH48OGZw_GhubSxgBX-XegIa3Aa_uhlfA"/>
+<span class="absolute top-4 left-4 bg-surface text-on-surface font-label-caps text-label-caps px-3 py-1 rounded-full uppercase">Trending</span>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">Draped Silk Slip</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Deep Burgundy</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">$195</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A minimalist still life photograph of a wide-brimmed woven straw hat resting on a smooth, warm beige stone pedestal. Soft, angled sunlight creates dramatic but delicate shadows. Elegant, organic, summer aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3zsbQLwuFTsLbnQ1dVTFvUY6RhLHaEge85XEnat4E2cDgqMHFdmc4Vx8mmfsLq05_lbf9tqtIh7EuwrM7IclRAQdTFLdhoByWcsb63OsnaPoivlr3LJm_eggdcdGJvt9sYTvO5-kn1hAaIghnO3deNh1hrQHYkESbJHniAD30SbrOd-syc_dNFihwUzIMnSYjQiBSCMeH5vLFnrP7d-duN6VWOnKMVKVAohb36__VF9wx2Wl83QyZEg"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">Woven Summer Brim</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Natural Straw</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">$110</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col gap-4 cursor-pointer">
+<div class="relative aspect-[4/5] bg-surface-container-low rounded overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="A fashion editorial showing a model walking outdoors in a long, fluid trench coat in sage green. The background is slightly blurred urban architecture in neutral tones. The lighting is overcast, giving a soft, moody, and sophisticated feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgVkjg8q4rUZ_qckSG1Xf6HCFtYn_8DQvm5O1Gwa9dRn2w7nfh5AKIyitMTFbwOM89noz-RY10tylxZETOIyHgHOpqnBNkyA8-9ARlSTHWlK4kMjahMA0GHeCZj8v__1av26V7laMIfT05kYukWu82aYCkh2zCl_zRdjf9PmkdY0GPXhIEuRdeJP4QY1B0itlNOiKiqQn7JzQuCH5QYGo9tNiGqurn4i1TYVmevLixtusqoMyI9JMMqQ"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface group-hover:text-primary transition-colors">Fluid Trench Coat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sage Green</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface">$340</p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="bg-on-surface text-surface px-8 py-4 rounded-sm font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors duration-300">View All Trending</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap bg-surface-container-low dark:bg-inverse-surface">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-20 max-w-container-max mx-auto font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim">
+<!-- Brand Column -->
+<div class="flex flex-col gap-6 md:col-span-1">
+<div class="font-display-lg text-headline-md text-on-surface dark:text-inverse-on-surface flex items-center gap-4">
+<img alt="IXORA Logo" class="w-10 h-10 object-contain rounded-sm grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+<span>IXORA</span>
+</div>
+<p class="text-on-surface-variant text-sm max-w-[250px]">Defining sustainable elegance through timeless design and conscious craftsmanship.</p>
+</div>
+<!-- Links Columns -->
+<div class="flex flex-col gap-4">
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Support</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Shipping</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy</a>
+</div>
+<div class="flex flex-col gap-4 md:col-span-2 justify-end items-start md:items-end mt-12 md:mt-0">
+<p class="text-on-surface-variant text-sm">© 2024 IXORA Sustainable Elegance. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

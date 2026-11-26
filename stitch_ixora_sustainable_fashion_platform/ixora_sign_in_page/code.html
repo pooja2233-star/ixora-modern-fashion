@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IXORA - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c6c7c0",
+                        "outline": "#767872",
+                        "background": "#fff8f4",
+                        "inverse-surface": "#3a2e21",
+                        "on-tertiary-fixed": "#121f0c",
+                        "secondary-fixed-dim": "#dec1af",
+                        "on-primary-container": "#71726e",
+                        "primary-fixed": "#e3e3de",
+                        "on-surface": "#241a0e",
+                        "on-primary-fixed-variant": "#464744",
+                        "on-secondary-container": "#755e50",
+                        "surface-container-high": "#fae5d1",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#f8dac8",
+                        "surface-container-low": "#fff1e6",
+                        "secondary": "#705a4c",
+                        "on-background": "#241a0e",
+                        "surface-tint": "#5e5f5b",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c7c7c2",
+                        "on-tertiary-container": "#67765d",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#f4dfcb",
+                        "secondary-fixed": "#fbddca",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fff8f4",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#454742",
+                        "on-primary-fixed": "#1b1c19",
+                        "tertiary-fixed-dim": "#bbccae",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#f9f8f3",
+                        "surface-container-highest": "#f4dfcb",
+                        "tertiary": "#54634b",
+                        "on-tertiary-fixed-variant": "#3d4b34",
+                        "surface": "#fff8f4",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#28180d",
+                        "inverse-primary": "#c7c7c2",
+                        "tertiary-fixed": "#d7e8c9",
+                        "on-secondary-fixed-variant": "#574335",
+                        "inverse-on-surface": "#ffeedf",
+                        "error": "#ba1a1a",
+                        "primary": "#5e5f5b",
+                        "tertiary-container": "#ecfdde",
+                        "surface-dim": "#ebd7c3",
+                        "surface-container": "#ffead7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "unit": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "quote": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "48px", "fontWeight": "400" }],
+                        "quote": ["24px", { "lineHeight": "32px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Split Layout Container -->
+<main class="w-full h-screen flex flex-col lg:flex-row">
+<!-- Left Side: Image (Hidden on Mobile) -->
+<div class="hidden lg:block lg:w-1/2 h-full relative overflow-hidden bg-surface-container-low">
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A striking editorial fashion photograph showcasing sustainable luxury clothing in a minimalist studio setting. The model is draped in flowing, organic fabrics with neutral tones like ivory, deep brown, and warm beige. The lighting is soft and natural, emphasizing the texture of the garments and creating a calm, sophisticated mood. High-quality editorial style, light mode aesthetic, perfectly aligned with a premium organic brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhL-24MGj98mDXXMma1oFl9snlmgGWQh5P_Tr5Xk16TG-U-iMWLcRv73rNPUPxA1rIrvB4EBvBwt1VcaTaVU0sinz_i-nl0hq7loyvt-XFcFWixnymxa-qcTwlFHLJkX7c7dt8uJeeMEXlOD9V6PtdlwHNqAl5fc1h3bq8cX98Vv_xc8wX0y3-HOE71hSM1E26sYMvsbH-XzBlD9gYJEHIE50QnV6DWlkRs-y_rP22mP9_N8Qa1XcE8Q')"></div>
+<!-- Subtle Overlay -->
+<div class="absolute inset-0 bg-on-background/10 mix-blend-multiply pointer-events-none"></div>
+</div>
+<!-- Right Side: Sign In Form -->
+<div class="w-full lg:w-1/2 h-full flex items-center justify-center p-margin-mobile lg:p-margin-desktop bg-surface-container-lowest overflow-y-auto">
+<div class="w-full max-w-md flex flex-col gap-8 opacity-0 translate-y-4 animate-[fadeInUp_0.8s_ease-out_forwards]">
+<!-- Logo -->
+<div class="flex justify-center mb-4">
+<img alt="IXORA Logo" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+</div>
+<!-- Header -->
+<div class="text-center space-y-2">
+<h1 class="font-headline-md text-headline-md text-on-surface">Welcome to IXORA</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to access your curated collection.</p>
+</div>
+<!-- Form -->
+<form action="#" class="space-y-6" method="POST">
+<div class="space-y-5">
+<!-- Email Input -->
+<div class="relative group">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase block mb-1" for="email">Email address</label>
+<input autocomplete="email" class="block w-full border-0 border-b border-outline-variant bg-transparent py-2 text-on-surface font-body-md focus:ring-0 focus:border-on-surface transition-colors placeholder:text-outline-variant/50" id="email" name="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="relative group">
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="password">Password</label>
+<a class="font-body-md text-[14px] text-secondary hover:text-primary transition-colors" href="#">Forgot password?</a>
+</div>
+<input autocomplete="current-password" class="block w-full border-0 border-b border-outline-variant bg-transparent py-2 text-on-surface font-body-md focus:ring-0 focus:border-on-surface transition-colors placeholder:text-outline-variant/50" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="h-4 w-4 rounded-sm border-outline-variant text-on-surface focus:ring-on-surface bg-transparent transition-colors cursor-pointer" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block font-body-md text-body-md text-on-surface-variant cursor-pointer" for="remember-me">
+                            Remember me
+                        </label>
+</div>
+<!-- Actions -->
+<div class="space-y-4 pt-4">
+<button class="w-full flex justify-center items-center px-8 py-4 border border-transparent rounded bg-on-surface text-on-primary font-body-md text-body-md hover:bg-on-surface-variant transition-colors duration-300" type="submit">
+                            Sign In
+                        </button>
+<div class="relative">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-sm font-medium">
+<span class="px-2 bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps">OR</span>
+</div>
+</div>
+<button class="w-full flex justify-center items-center px-8 py-4 border border-outline rounded bg-transparent text-on-surface font-body-md text-body-md hover:bg-surface-container-low transition-colors duration-300 gap-2 group" type="button">
+<svg class="h-5 w-5 text-on-surface group-hover:opacity-80 transition-opacity" fill="currentColor" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                            Sign in with Google
+                        </button>
+</div>
+</form>
+<!-- Footer Link -->
+<p class="text-center font-body-md text-body-md text-on-surface-variant mt-4">
+                    New to IXORA? 
+                    <a class="font-medium text-on-surface hover:text-secondary underline decoration-outline-variant hover:decoration-secondary transition-all underline-offset-4" href="#">Create Account</a>
+</p>
+</div>
+</div>
+</main>
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body></html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IXORA - Customize</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c6c7c0",
+                      "outline": "#767872",
+                      "background": "#fff8f4",
+                      "inverse-surface": "#3a2e21",
+                      "on-tertiary-fixed": "#121f0c",
+                      "secondary-fixed-dim": "#dec1af",
+                      "on-primary-container": "#71726e",
+                      "primary-fixed": "#e3e3de",
+                      "on-surface": "#241a0e",
+                      "on-primary-fixed-variant": "#464744",
+                      "on-secondary-container": "#755e50",
+                      "surface-container-high": "#fae5d1",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#f8dac8",
+                      "surface-container-low": "#fff1e6",
+                      "secondary": "#705a4c",
+                      "on-background": "#241a0e",
+                      "surface-tint": "#5e5f5b",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#c7c7c2",
+                      "on-tertiary-container": "#67765d",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#f4dfcb",
+                      "secondary-fixed": "#fbddca",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#fff8f4",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#454742",
+                      "on-primary-fixed": "#1b1c19",
+                      "tertiary-fixed-dim": "#bbccae",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#f9f8f3",
+                      "surface-container-highest": "#f4dfcb",
+                      "tertiary": "#54634b",
+                      "on-tertiary-fixed-variant": "#3d4b34",
+                      "surface": "#fff8f4",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed": "#28180d",
+                      "inverse-primary": "#c7c7c2",
+                      "tertiary-fixed": "#d7e8c9",
+                      "on-secondary-fixed-variant": "#574335",
+                      "inverse-on-surface": "#ffeedf",
+                      "error": "#ba1a1a",
+                      "primary": "#5e5f5b",
+                      "tertiary-container": "#ecfdde",
+                      "surface-dim": "#ebd7c3",
+                      "surface-container": "#ffead7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1440px",
+                      "margin-desktop": "64px",
+                      "section-gap": "120px",
+                      "unit": "4px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "quote": [
+                              "Playfair Display"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "72px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "quote": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Custom hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-transition {
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<header class="bg-background dark:bg-inverse-surface w-full top-0 sticky z-50 border-b border-outline-variant/30 dark:border-outline/20">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+<!-- Mobile Menu Icon (Placeholder for functionality) -->
+<button class="md:hidden text-primary dark:text-inverse-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<!-- Brand -->
+<a class="flex items-center gap-2 group cursor-pointer transition-all duration-500 ease-in-out" href="#">
+<img alt="IXORA Logo" class="h-8 w-8 object-contain rounded-sm transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ"/>
+<span class="font-display-lg text-headline-md tracking-widest text-on-surface dark:text-inverse-on-surface">IXORA</span>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8 font-body-lg text-body-lg">
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70" href="#">Gallery</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70" href="#">Explore</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-300 hover:opacity-70" href="#">New Trending</a>
+<a class="text-on-surface dark:text-inverse-on-surface border-b-2 border-secondary pb-1 hover:opacity-70 transition-opacity cursor-pointer" href="#">Customize</a>
+</nav>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-4 text-primary dark:text-inverse-primary">
+<button class="hover:opacity-70 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span></button>
+<button class="hover:opacity-70 transition-opacity"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span></button>
+<button class="hover:opacity-70 transition-opacity hidden md:block"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span></button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col gap-12">
+<!-- Header -->
+<div class="text-center max-w-2xl mx-auto space-y-4 fade-in">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Create Your Own IXORA Look</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Curate your perfect sustainable silhouette. Select from our premium organic fabrics, refined color palettes, and timeless cuts to design a piece that is uniquely yours.</p>
+</div>
+<!-- Customization Interface -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-16 items-start fade-in" style="animation-delay: 0.2s;">
+<!-- Left Column: Step-by-Step Flow -->
+<div class="lg:col-span-5 flex flex-col gap-10">
+<!-- Step 1: Clothing Type -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="font-label-caps text-label-caps text-secondary">STEP 01</span>
+<h2 class="font-headline-md text-[24px] text-on-surface">Choose Style</h2>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button class="custom-btn border border-secondary bg-surface-container-low text-on-surface py-3 px-2 rounded-sm font-label-caps text-label-caps hover:bg-secondary-container transition-colors relative">
+                            Ethnic
+                            <span class="material-symbols-outlined absolute top-1 right-1 text-[16px] text-secondary hidden active-check" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="custom-btn border border-outline-variant bg-transparent text-on-surface-variant py-3 px-2 rounded-sm font-label-caps text-label-caps hover:border-secondary transition-colors relative active-btn">
+                            Formal
+                            <span class="material-symbols-outlined absolute top-1 right-1 text-[16px] text-secondary active-check" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="custom-btn border border-outline-variant bg-transparent text-on-surface-variant py-3 px-2 rounded-sm font-label-caps text-label-caps hover:border-secondary transition-colors relative">
+                            Western
+                            <span class="material-symbols-outlined absolute top-1 right-1 text-[16px] text-secondary hidden active-check" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+</div>
+<!-- Step 2: Garment -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="font-label-caps text-label-caps text-secondary">STEP 02</span>
+<h2 class="font-headline-md text-[24px] text-on-surface">Select Garment</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<button class="garment-btn group flex flex-col items-center gap-2 p-2 border border-outline-variant rounded-sm hover:border-secondary transition-all active-garment">
+<div class="w-full aspect-[3/4] bg-surface-container-high rounded-sm overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist flat lay of a tailored ivory blazer against a clean, warm beige studio background. The lighting is soft and diffused, casting gentle shadows that highlight the garment's organic cotton texture and sharp lapels. Premium, high-fashion editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXtajx1v-juQ0V39-3SfrOXmp77d388JJjle-2Lm0ub3busX8kaKsMFyxupgiXWNwmd0GFaTXsP15gleEPNShLk-VVc9cIu2joqxQGmoU2IViBWHpS3Lp6XzeajPyXWJEBCaH8PhAzG0lyrN3hdISU2hzjamXWvH9nbG4hvPnI3zsrOId7zr99YMqRYM9r3YbHWfoY7-SGJtm4CF9vWgBCwKOQ_-BGn4H755P5q9V65fHtLDcOtu9qxA"/>
+</div>
+<span class="font-label-caps text-[10px] uppercase text-on-surface tracking-wider">Blazer</span>
+</button>
+<button class="garment-btn group flex flex-col items-center gap-2 p-2 border border-outline-variant rounded-sm hover:border-secondary transition-all">
+<div class="w-full aspect-[3/4] bg-surface-container-high rounded-sm overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist flat lay of wide-leg tailored trousers in sage green against a clean, warm beige studio background. The lighting is soft and diffused, highlighting the elegant drape of the fabric. High-end, sustainable fashion aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt7Kj0GYBnTxRtNVqSXx-a4aUqKFivj5vDmMWT-z6cVNNBJ-G6d8If0ZuS_uSBjoUt-Jdn1CytTD0D920R35wDOK_6zOQobhjKLEAAcXrkoNDrtgsHmgbVYS3E4Elup-wMGc1qlUg5qWDF_IfuldWBzl-CEj8SIsm83acj7iNZon3OZwFfIH8AoLUJFICFY-DJTP9SkefIham4tce9ZnkLQmwOe3TPJWeQ7vEXKqo35BSyacTn1JgRzQ"/>
+</div>
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant tracking-wider">Trousers</span>
+</button>
+<button class="garment-btn group flex flex-col items-center gap-2 p-2 border border-outline-variant rounded-sm hover:border-secondary transition-all">
+<div class="w-full aspect-[3/4] bg-surface-container-high rounded-sm overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist flat lay of a crisp white organic cotton button-down shirt against a warm beige background. Soft studio lighting reveals the fine weave of the fabric and structured collar. Clean, luxurious, and timeless." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCGP5fBaWtoDdNltr6AAQeLzH9mx9_-4dHfjYAIIMeHqtX4L-sXOc_wbeGpT7au9JK1M-lv46QL8VcrHMUdaCUs5MZs0KxenNRmQ1ms1xtzkbpratzYSG6kNnl-hFO3cQy1g5HgfdRr_UDef1otNL-jUrxKqLgnZNjOF-e09VLBS1RbBfr15Z8_qoNGYXuuQ9D7ki7UHauFrw5aV1wsLVr1eBZvx7f-XZsywKfIb3F2lsTM8kcmNIdqw"/>
+</div>
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant tracking-wider">Shirt</span>
+</button>
+<button class="garment-btn group flex flex-col items-center gap-2 p-2 border border-outline-variant rounded-sm hover:border-secondary transition-all">
+<div class="w-full aspect-[3/4] bg-surface-container-high rounded-sm overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A minimalist flat lay of a tailored vest in a deep earthy brown tone, placed against a very light cream backdrop. Soft, ambient lighting creates a calm, sophisticated mood, focusing on the garment's clean lines and natural texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVpFE4bPEGbcTYlXntBiBPl0ZWp6xNqaFXRPEHK2ScuGPm_yuhyi4UlPPG8Br70xHj7JfnJQQ3-HNR5Bc_upk8QOfuPLc343Tw47-4ixkt2VhYRpSXVL0yym-ulisDLmSaQj2N8YKpRxPfa6YuuNQg4CICaKyfylaEBZ-6DymAfjdAeNSgbCEh3PZLwcKS-rnj2n_B_YeVRX90EnJVqTJ7DiZECt9T16NC2TYPWTzv9JSOUyJhVHDnFQ"/>
+</div>
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant tracking-wider">Vest</span>
+</button>
+</div>
+</div>
+<!-- Step 3: Color Palette -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2">
+<span class="font-label-caps text-label-caps text-secondary">STEP 03</span>
+<h2 class="font-headline-md text-[24px] text-on-surface">Choose Color</h2>
+</div>
+<div class="flex flex-wrap gap-4 pt-2">
+<button class="color-btn w-10 h-10 rounded-full bg-[#f9f8f3] border border-outline shadow-sm relative focus:outline-none ring-2 ring-offset-2 ring-offset-background ring-secondary">
+<span class="sr-only">Ivory</span>
+</button>
+<button class="color-btn w-10 h-10 rounded-full bg-[#bbccae] border border-transparent shadow-sm relative focus:outline-none hover:scale-110 transition-transform">
+<span class="sr-only">Sage Green</span>
+</button>
+<button class="color-btn w-10 h-10 rounded-full bg-[#755e50] border border-transparent shadow-sm relative focus:outline-none hover:scale-110 transition-transform">
+<span class="sr-only">Deep Earth</span>
+</button>
+<button class="color-btn w-10 h-10 rounded-full bg-[#3a2e21] border border-transparent shadow-sm relative focus:outline-none hover:scale-110 transition-transform">
+<span class="sr-only">Soft Black</span>
+</button>
+<button class="color-btn w-10 h-10 rounded-full bg-[#dec1af] border border-transparent shadow-sm relative focus:outline-none hover:scale-110 transition-transform">
+<span class="sr-only">Champagne</span>
+</button>
+</div>
+</div>
+<!-- Step 4: Fabric & Pattern -->
+<div class="space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-secondary">STEP 04</span>
+<h2 class="font-headline-md text-[24px] text-on-surface">Fabric &amp; Details</h2>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6 pt-2">
+<!-- Fabric Select -->
+<div class="relative">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Material</label>
+<select class="w-full bg-transparent border-b border-outline-variant py-2 text-on-surface font-body-md focus:border-secondary focus:ring-0 appearance-none cursor-pointer">
+<option value="organic-cotton">Organic Cotton</option>
+<option value="linen">Sustainable Linen</option>
+<option value="silk">Raw Silk</option>
+<option value="bamboo">Bamboo Blend</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-8 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<!-- Pattern Select -->
+<div class="relative">
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2">Pattern</label>
+<select class="w-full bg-transparent border-b border-outline-variant py-2 text-on-surface font-body-md focus:border-secondary focus:ring-0 appearance-none cursor-pointer">
+<option value="solid">Solid (Minimalist)</option>
+<option value="subtle-stripe">Subtle Pinstripe</option>
+<option value="floral">Botanical Embroidery</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-8 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Preview & Summary -->
+<div class="lg:col-span-7 flex flex-col gap-8 sticky top-32">
+<!-- Preview Canvas -->
+<div class="w-full aspect-[4/5] md:aspect-[2/3] bg-surface-container-low rounded-sm relative overflow-hidden group shadow-[0_20px_40px_rgba(61,43,31,0.05)] border border-outline-variant/30">
+<!-- Main Preview Image -->
+<img class="w-full h-full object-cover transition-all duration-1000 ease-in-out" data-alt="A high-end fashion editorial shot of an elegant, modern tailored blazer in a creamy ivory tone. The blazer is displayed on a minimalist wooden mannequin against a pristine white studio background. The lighting is bright and ethereal, emphasizing the sustainable organic cotton texture and sophisticated cut of the garment. Luxurious, calm, light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC1vvom7wOfOhJEPcFZ9nBvM1x1J1SY6nVvDn6wa860oFdCSKrdLkreB3pyh1B1C8f6-WYsKoZ0lMpZXYgWfFYSt7qe8eKGElqKv6N87pUpJelCiCwy2A6JdPHjypQ2BYGCTGo9w913Egd6tjF2FOXcdwJzkPaWiAx3VPwPgm4UVj7t4NfzPfTF0UZ5qePefl2QSfRLsK77gxWkKunQyFqvdKXpEzGBTAV9VtW_-V83vDtdtkUFuKUqQ"/>
+<!-- Overlay Info -->
+<div class="absolute top-6 right-6 flex flex-col items-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="bg-surface/80 backdrop-blur-sm px-3 py-1 rounded-sm font-label-caps text-[10px] text-on-surface shadow-sm">Ivory Organic Cotton</span>
+<span class="bg-surface/80 backdrop-blur-sm px-3 py-1 rounded-sm font-label-caps text-[10px] text-on-surface shadow-sm">Solid Pattern</span>
+</div>
+<!-- Subtle corner accents -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-outline-variant/50 m-4"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-outline-variant/50 m-4"></div>
+</div>
+<!-- Summary Box -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-sm p-6 lg:p-8 flex flex-col gap-6 shadow-sm">
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-4">
+<div>
+<h3 class="font-headline-md text-[28px] text-on-surface">Your IXORA Design</h3>
+<p class="font-body-md text-on-surface-variant mt-1">Formal Tailored Blazer</p>
+</div>
+<span class="font-body-lg text-on-surface tracking-wide">$345</span>
+</div>
+<ul class="space-y-3 font-body-md text-sm text-on-surface-variant">
+<li class="flex justify-between"><span class="text-on-surface">Color:</span> Ivory</li>
+<li class="flex justify-between"><span class="text-on-surface">Material:</span> Organic Cotton</li>
+<li class="flex justify-between"><span class="text-on-surface">Pattern:</span> Solid (Minimalist)</li>
+<li class="flex justify-between"><span class="text-on-surface">Size:</span>
+<button class="underline decoration-outline-variant hover:text-secondary hover:decoration-secondary transition-colors">Select Size</button>
+</li>
+</ul>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 mt-2">
+<button class="flex-1 bg-inverse-surface text-inverse-on-surface font-label-caps text-label-caps py-4 px-6 rounded-sm hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+                            Add to Bag
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</button>
+<button class="flex-1 border border-secondary text-secondary bg-transparent font-label-caps text-label-caps py-4 px-6 rounded-sm hover:bg-secondary-container transition-colors flex justify-center items-center gap-2">
+                            Save Design
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<button class="w-full text-center text-xs font-label-caps text-on-surface-variant hover:text-secondary underline decoration-transparent hover:decoration-secondary transition-all mt-2">
+                        Start Over / Customize Again
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface w-full mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-12 md:py-20 max-w-container-max mx-auto">
+<!-- Brand Column -->
+<div class="flex flex-col gap-4">
+<span class="font-display-lg text-headline-md text-on-surface dark:text-inverse-on-surface tracking-widest">IXORA</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline mt-2 max-w-[250px]">Sustainable elegance crafted for the modern individual.</p>
+</div>
+<!-- Links -->
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Support</a>
+</div>
+<!-- More Links -->
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Shipping</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+</div>
+<!-- Newsletter -->
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-on-surface dark:text-inverse-on-surface font-semibold">Join the Curated List</span>
+<div class="flex border-b border-outline-variant mt-2">
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-body-md p-0 pb-2 w-full placeholder-on-surface-variant/50" placeholder="Email Address" type="email"/>
+<button class="text-secondary hover:text-primary transition-colors pb-2">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="border-t border-outline-variant/30 px-margin-mobile md:px-margin-desktop py-6 text-center md:text-left">
+<span class="font-body-md text-sm text-secondary dark:text-secondary-fixed-dim">© 2024 IXORA Sustainable Elegance. All rights reserved.</span>
+</div>
+</footer>
+<script>
+        // Simple interactive script for the buttons (visual only for this prototype)
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Style Buttons
+            const styleBtns = document.querySelectorAll('.custom-btn');
+            styleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    styleBtns.forEach(b => {
+                        b.classList.remove('bg-surface-container-low', 'border-secondary', 'active-btn');
+                        b.classList.add('bg-transparent', 'border-outline-variant');
+                        b.querySelector('.active-check').classList.add('hidden');
+                    });
+                    btn.classList.remove('bg-transparent', 'border-outline-variant');
+                    btn.classList.add('bg-surface-container-low', 'border-secondary', 'active-btn');
+                    btn.querySelector('.active-check').classList.remove('hidden');
+                });
+            });
+
+            // Garment Buttons
+            const garmentBtns = document.querySelectorAll('.garment-btn');
+            garmentBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    garmentBtns.forEach(b => {
+                        b.classList.remove('border-secondary');
+                        b.classList.add('border-outline-variant');
+                        b.querySelector('span').classList.replace('text-on-surface', 'text-on-surface-variant');
+                    });
+                    btn.classList.remove('border-outline-variant');
+                    btn.classList.add('border-secondary');
+                    btn.querySelector('span').classList.replace('text-on-surface-variant', 'text-on-surface');
+                });
+            });
+            
+             // Color Buttons
+            const colorBtns = document.querySelectorAll('.color-btn');
+            colorBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    colorBtns.forEach(b => {
+                        b.classList.remove('ring-2', 'ring-offset-2', 'ring-offset-background', 'ring-secondary');
+                    });
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-offset-background', 'ring-secondary');
+                });
+            });
+        });
+    </script>
+</body></html>

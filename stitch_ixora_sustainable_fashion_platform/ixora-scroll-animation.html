@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IXORA — Scroll Animation Preview</title>
+
+  <!-- Tailwind CDN (same as project) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "outline-variant": "#c6c7c0",
+            "outline": "#767872",
+            "background": "#fff8f4",
+            "inverse-surface": "#3a2e21",
+            "on-tertiary-fixed": "#121f0c",
+            "secondary-fixed-dim": "#dec1af",
+            "on-primary-container": "#71726e",
+            "primary-fixed": "#e3e3de",
+            "on-surface": "#241a0e",
+            "on-primary-fixed-variant": "#464744",
+            "on-secondary-container": "#755e50",
+            "surface-container-high": "#fae5d1",
+            "on-primary": "#ffffff",
+            "secondary-container": "#f8dac8",
+            "surface-container-low": "#fff1e6",
+            "secondary": "#705a4c",
+            "on-background": "#241a0e",
+            "surface-tint": "#5e5f5b",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#c7c7c2",
+            "on-tertiary-container": "#67765d",
+            "on-tertiary": "#ffffff",
+            "surface-variant": "#f4dfcb",
+            "secondary-fixed": "#fbddca",
+            "on-error": "#ffffff",
+            "surface-bright": "#fff8f4",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#454742",
+            "on-primary-fixed": "#1b1c19",
+            "tertiary-fixed-dim": "#bbccae",
+            "on-secondary": "#ffffff",
+            "primary-container": "#f9f8f3",
+            "surface-container-highest": "#f4dfcb",
+            "tertiary": "#54634b",
+            "on-tertiary-fixed-variant": "#3d4b34",
+            "surface": "#fff8f4",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#28180d",
+            "inverse-primary": "#c7c7c2",
+            "tertiary-fixed": "#d7e8c9",
+            "on-secondary-fixed-variant": "#574335",
+            "inverse-on-surface": "#ffeedf",
+            "error": "#ba1a1a",
+            "primary": "#5e5f5b",
+            "tertiary-container": "#ecfdde",
+            "surface-dim": "#ebd7c3",
+            "surface-container": "#ffead7"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            "container-max": "1440px",
+            "margin-desktop": "64px",
+            "section-gap": "120px",
+            "unit": "4px",
+            "margin-mobile": "20px",
+            "gutter": "24px"
+          },
+          fontFamily: {
+            "display-lg": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "quote": ["Playfair Display"],
+            "label-caps": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          fontSize: {
+            "display-lg": ["64px", { lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "400" }],
+            "display-lg-mobile": ["40px", { lineHeight: "48px", letterSpacing: "-0.01em", fontWeight: "400" }],
+            "headline-md": ["32px", { lineHeight: "40px", fontWeight: "400" }],
+            "headline-lg": ["40px", { lineHeight: "48px", fontWeight: "400" }],
+            "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.1em", fontWeight: "600" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            "quote": ["24px", { lineHeight: "32px", fontWeight: "400" }]
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (same as project) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ── Material Symbols ── */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ── Hi-DPI canvas fills sticky stage ── */
+    #scroll-canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Sticky wrapper that pins while user scrolls through frames ── */
+    #sticky-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #0a0905;
+      /* deep dark so letterboxing is elegant */
+    }
+
+    /* ── Preloader bar ── */
+    #preload-bar-fill {
+      transition: width 0.1s linear;
+    }
+
+    /* ── HUD overlay ── */
+    #hud {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 48px 64px;
+      background: linear-gradient(to top,
+          rgba(10, 9, 5, 0.65) 0%,
+          rgba(10, 9, 5, 0.18) 40%,
+          transparent 100%);
+    }
+
+    /* ── Scroll-hint bounce ── */
+    @keyframes bounce-y {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    .bounce-y {
+      animation: bounce-y 1.6s ease-in-out infinite;
+    }
+
+    /* ── Fade utility ── */
+    .fade-out {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .fade-in {
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    /* ── Reveal animation (same as ixora_home_page) ── */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s cubic-bezier(0.2, 0, 0, 1), transform 1s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Navbar sticky offset: push scroll-section down by navbar height ── */
+    #scroll-section {
+      margin-top: 0;
+    }
+
+    /* ── Premium nav: underline slide effect ── */
+    .nav-link { position: relative; padding-bottom: 2px; }
+
+    /* ── Shop CTA section ── */
+    #shop-cta-section {
+      background: linear-gradient(135deg, #0f3d2e 0%, #1a5c44 50%, #0f3d2e 100%);
+      position: relative; overflow: hidden;
+    }
+    #shop-cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8975a' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-shimmer {
+      background: linear-gradient(90deg, #b8975a, #d4b87a, #b8975a);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    .shop-btn-primary {
+      position: relative; overflow: hidden;
+      background: #b8975a; color: #faf6ee;
+      border: none; cursor: pointer;
+      transition: transform .3s cubic-bezier(.2,0,0,1), box-shadow .3s ease;
+    }
+    .shop-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(184,151,90,0.35);
+    }
+    .shop-btn-ghost {
+      background: transparent; color: rgba(250,246,238,0.8);
+      border: 1px solid rgba(184,151,90,0.5); cursor: pointer;
+      transition: border-color .3s ease, color .3s ease, transform .3s ease;
+    }
+    .shop-btn-ghost:hover {
+      border-color: #b8975a; color: #faf6ee;
+      transform: translateY(-2px);
+    }
+
+    /* ── IXORA Virtual Fashion Studio ── */
+    #ixora-lineup {
+      background: linear-gradient(180deg, #faf6ee 0%, #fff8f4 100%);
+      color: #14261f;
+      border-top: 1px solid rgba(184, 151, 90, 0.28);
+    }
+    .lineup-cat-btn {
+      padding: 10px 22px;
+      border: 1px solid #e4dccb;
+      background: #fffdf8;
+      color: #454742;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      cursor: pointer;
+    }
+    .lineup-cat-btn:hover { border-color: #b8975a; color: #0f3d2e; }
+    .lineup-cat-btn.active { background: #0f3d2e; border-color: #0f3d2e; color: #faf6ee; }
+
+    .studio-mode-tab {
+      padding: 9px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(184, 151, 90, 0.4);
+      background: rgba(10, 28, 21, 0.65);
+      color: rgba(250, 246, 238, 0.78);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .studio-mode-tab.active {
+      background: #b8975a;
+      border-color: #b8975a;
+      color: #0f3d2e;
+    }
+
+    .studio-stage {
+      background: radial-gradient(circle at 50% 35%, #194d3b 0%, #0f3d2e 58%, #082018 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 580px;
+      border: 1px solid rgba(184, 151, 90, 0.35);
+      box-shadow: 0 24px 60px rgba(15, 61, 46, 0.18);
+    }
+    .studio-spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 45% at 50% 18%, rgba(250, 246, 238, 0.16), transparent 72%);
+      pointer-events: none;
+    }
+    .onmodel-viewport {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+    .onmodel-frame {
+      position: relative;
+      width: min(330px, 82%);
+      height: 430px;
+      background: #fffdf8;
+      padding: 10px;
+      border: 1px solid rgba(184, 151, 90, 0.6);
+      box-shadow: 0 28px 64px rgba(4, 14, 10, 0.55);
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+      will-change: transform;
+    }
+    .onmodel-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    #threejs-viewport {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      cursor: grab;
+    }
+    #threejs-viewport:active { cursor: grabbing; }
+
+    .showroom-ctrl-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid rgba(184, 151, 90, 0.45);
+      background: rgba(10, 28, 21, 0.78);
+      color: #faf6ee;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+    .showroom-ctrl-btn:hover:not(:disabled),
+    .showroom-ctrl-btn.active {
+      background: #b8975a;
+      border-color: #b8975a;
+      color: #0f3d2e;
+    }
+    .showroom-ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .lineup-thumb {
+      border: 1px solid #e4dccb;
+      background: #fffdf8;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .lineup-thumb:hover { border-color: #b8975a; transform: translateY(-2px); }
+    .lineup-thumb.active {
+      border-color: #0f3d2e;
+      background: #fff1e6;
+      box-shadow: 0 8px 22px rgba(15, 61, 46, 0.12);
+    }
+    .size-pill {
+      padding: 6px 13px;
+      border: 1px solid #e4dccb;
+      background: #fffdf8;
+      font-size: 12px;
+      color: #14261f;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background text-on-surface antialiased font-body-md text-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+
+  <!-- ══════════════════════════════════════════════
+       PREMIUM NAVBAR — IXORA Luxury Navigation
+  ══════════════════════════════════════════════ -->
+  <nav id="main-nav"
+    class="w-full top-0 sticky z-50 bg-background/95 backdrop-blur-sm border-b border-outline-variant/30 transition-all duration-500 ease-in-out"
+    style="box-shadow: 0 1px 20px rgba(36,26,14,0.06);">
+    <div class="max-w-container-max mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 md:py-5">
+
+      <!-- Left nav links (desktop) -->
+      <div class="hidden md:flex gap-7 items-center">
+        <a class="nav-link font-label-caps text-label-caps text-on-surface tracking-widest uppercase relative group transition-colors duration-300"
+          href="ixora-scroll-animation.html">
+          Home
+          <span class="absolute -bottom-1 left-0 w-full h-px bg-secondary origin-left transition-transform duration-300"></span>
+        </a>
+        <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase relative group transition-colors duration-300"
+          href="ixora-shop.html">
+          Shop
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-secondary group-hover:w-full origin-left transition-all duration-300"></span>
+        </a>
+        <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase relative group transition-colors duration-300"
+          href="ixora_explore_page/code.html">
+          Collections
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-secondary group-hover:w-full origin-left transition-all duration-300"></span>
+        </a>
+        <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase relative group transition-colors duration-300"
+          href="ixora_customize_page/code.html">
+          Virtual Try-On
+          <span class="absolute -bottom-1 left-0 w-0 h-px bg-secondary group-hover:w-full origin-left transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <!-- Center: Logo -->
+      <div class="flex-shrink-0 flex items-center justify-center md:absolute md:left-1/2 md:-translate-x-1/2">
+        <a href="ixora-scroll-animation.html">
+          <img alt="IXORA Logo" class="h-10 w-auto object-contain mix-blend-multiply"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBLA1vnnMvegnpmCKWAP--8fgehe65MRX_1Nmxg46lbsvUi6lpGhak3Kg4DqymXlAUPbrpqESmyxuYtr02mopIuuVmbEiwaTEidYN02hSRC-sEPyB0sZ5-dLhaA0pcUy5yoXhiG7Vl3rG_O2OHUi6OjVZYyf_ThU804gl0L5oGEUZR2ut99cU9NTlOGDL65L_Yszj7j3J5HC-wDUMvZ2O9v9724rW4_v7GZZf7iRMTnFshUZzekHXPjQ" />
+        </a>
+        <span class="sr-only">IXORA</span>
+      </div>
+
+      <!-- Right: Account, Cart + hamburger -->
+      <div class="flex gap-5 items-center">
+        <a href="ixora-shop.html#account"
+          class="hidden md:flex items-center gap-1.5 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase transition-colors duration-300">
+          <span class="material-symbols-outlined" style="font-size:18px;">person</span>
+          Account
+        </a>
+        <a href="ixora-shop.html"
+          class="hidden md:flex items-center gap-1.5 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase transition-colors duration-300">
+          <span class="material-symbols-outlined" style="font-size:18px;">shopping_bag</span>
+          Cart
+        </a>
+        <button id="nav-hamburger"
+          class="md:hidden text-on-surface hover:opacity-70 transition-opacity duration-200"
+          aria-label="Open menu" aria-expanded="false">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-menu"
+      class="md:hidden overflow-hidden transition-all duration-500 ease-in-out"
+      style="max-height:0;">
+      <div class="bg-background border-t border-outline-variant/20 px-margin-mobile py-6 flex flex-col gap-5">
+        <a class="font-label-caps text-label-caps text-on-surface tracking-widest uppercase border-b border-outline-variant/30 pb-4"
+          href="ixora-scroll-animation.html">Home</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase border-b border-outline-variant/20 pb-4 transition-colors duration-200"
+          href="ixora-shop.html">Shop</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase border-b border-outline-variant/20 pb-4 transition-colors duration-200"
+          href="ixora_explore_page/code.html">Collections</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase border-b border-outline-variant/20 pb-4 transition-colors duration-200"
+          href="ixora_customize_page/code.html">Virtual Try-On</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase border-b border-outline-variant/20 pb-4 transition-colors duration-200"
+          href="ixora-shop.html#account">Account</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface tracking-widest uppercase pb-2 transition-colors duration-200"
+          href="ixora-shop.html">Cart</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       PRELOADER SCREEN
+  ══════════════════════════════════════════════ -->
+  <div id="preloader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center gap-8"
+    style="background: #0a0905;">
+
+    <!-- Brand -->
+    <div class="text-center space-y-2">
+      <p class="font-label-caps text-label-caps tracking-[0.3em] text-white/40 uppercase">
+        Sustainable Elegance
+      </p>
+      <h1 class="font-display-lg text-[36px] leading-tight font-normal text-white"
+        style="font-family: 'Playfair Display', serif;">
+        IXORA
+      </h1>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="w-64 h-px bg-white/10 relative overflow-hidden rounded-full">
+      <div id="preload-bar-fill" class="absolute left-0 top-0 h-full bg-white/70 rounded-full" style="width: 0%;"></div>
+    </div>
+
+    <!-- Percent label -->
+    <p id="preload-pct" class="font-label-caps text-label-caps text-white/30 tracking-widest tabular-nums">
+      0 / 240
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SCROLL-ANIMATION SECTION
+       Extra height = 240 frames × 12px per frame = 2880px of "scroll travel"
+       The sticky stage stays pinned while you scroll through this height.
+  ══════════════════════════════════════════════ -->
+  <section id="scroll-section" style="height: calc(100vh + 2880px);">
+
+    <div id="sticky-stage">
+
+      <!-- The displayed frame (hi-DPI canvas) -->
+      <canvas id="scroll-canvas" aria-label="IXORA animation frame"></canvas>
+
+      <!-- HUD overlay: label + frame counter -->
+      <div id="hud">
+        <div class="space-y-3 max-w-xl">
+          <p id="hud-label" class="font-label-caps text-label-caps tracking-[0.25em] uppercase"
+            style="color:rgba(255,255,255,0.5);">
+            Sustainable Elegance
+          </p>
+          <h3 id="hud-title" class="font-headline-lg text-[clamp(28px,4vw,40px)] leading-tight font-normal"
+            style="font-family:'Playfair Display',serif; color:rgba(255,255,255,0.92);">
+            The Living Collection
+          </h3>
+        </div>
+
+        <!-- Frame counter pill -->
+        <div class="mt-6 flex items-center gap-4">
+          <!-- Progress track -->
+          <div class="flex-1 max-w-[200px] h-px bg-white/15 relative overflow-hidden">
+            <div id="progress-track" class="absolute left-0 top-0 h-full bg-white/60"
+              style="width:0%; transition: width 0.1s linear;"></div>
+          </div>
+          <span id="frame-counter" class="font-label-caps text-label-caps text-white/40 tabular-nums tracking-widest">
+            001 / 240
+          </span>
+        </div>
+      </div>
+
+      <!-- Scroll hint (fades once scrolling starts) -->
+      <div id="scroll-hint" class="absolute bottom-10 right-16 flex flex-col items-center gap-2
+                  text-white/30 transition-opacity duration-500">
+        <span class="font-label-caps text-[10px] tracking-widest uppercase">scroll</span>
+        <div class="bounce-y">
+          <span class="material-symbols-outlined" style="font-size:22px;">keyboard_arrow_down</span>
+        </div>
+      </div>
+
+    </div><!-- /sticky-stage -->
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       THE IXORA FASHION EXPERIENCE — Virtual Fashion Studio
+  ══════════════════════════════════════════════ -->
+  <section id="ixora-lineup" class="w-full py-24 md:py-28 px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-container-max mx-auto">
+
+      <!-- Editorial Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-outline-variant/40 reveal-up">
+        <div class="max-w-2xl space-y-3">
+          <p class="font-label-caps text-label-caps tracking-[0.28em] uppercase" style="color:#b8975a;">
+            Virtual Fashion Studio · Sustainable Elegance Redefined
+          </p>
+          <h2 class="font-headline-lg text-[clamp(32px,4.5vw,52px)] leading-tight"
+            style="font-family:'Playfair Display',serif; color:#0f3d2e; letter-spacing:-0.02em;">
+            The IXORA Fashion Experience
+          </h2>
+          <p class="font-body-md text-body-md" style="color:#454742;">
+            Explore our 2026 sustainable collection in a dual-mode showroom: inspect authentic on-model photography or launch the interactive Three.js 3D female mannequin studio.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs uppercase tracking-widest px-4 py-2"
+          style="background:#fffdf8; border:1px solid #e4dccb; color:#0f3d2e;">
+          <span class="material-symbols-outlined" style="font-size:18px; color:#b8975a;">view_in_ar</span>
+          <span id="studio-asset-status">On-Model Preview · 3D Avatar Ready</span>
+        </div>
+      </div>
+
+      <!-- Outfit Category Tabs -->
+      <div id="lineup-categories" class="flex flex-wrap items-center justify-between gap-4 my-8 reveal-up" style="transition-delay:80ms;">
+        <div class="flex flex-wrap gap-3">
+          <button class="lineup-cat-btn active" data-lineup-cat="Ethnic Wear">Ethnic Wear</button>
+          <button class="lineup-cat-btn" data-lineup-cat="Elegant Dresses">Elegant Dresses</button>
+          <button class="lineup-cat-btn" data-lineup-cat="Casual Wear">Casual Wear</button>
+          <button class="lineup-cat-btn" data-lineup-cat="Luxury Collection">Luxury Collection</button>
+        </div>
+
+        <!-- Prev / Next Outfit Selection Controls -->
+        <div class="flex items-center gap-2">
+          <button type="button" id="outfit-prev"
+            class="px-4 py-2 text-xs uppercase tracking-widest border border-[#e4dccb] bg-[#fffdf8] text-[#14261f] hover:border-[#b8975a] transition-colors cursor-pointer">
+            ← Prev Look
+          </button>
+          <span id="outfit-index-pill" class="text-xs tabular-nums px-2" style="color:#705a4c;">1 / 4</span>
+          <button type="button" id="outfit-next"
+            class="px-4 py-2 text-xs uppercase tracking-widest border border-[#e4dccb] bg-[#fffdf8] text-[#14261f] hover:border-[#b8975a] transition-colors cursor-pointer">
+            Next Look →
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Virtual Fashion Studio Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal-up" style="transition-delay:140ms;">
+
+        <!-- LEFT COLUMN: Outfit Thumbnails Beside the Model -->
+        <div class="lg:col-span-2 flex flex-col gap-3">
+          <p class="font-label-caps text-[10px] uppercase tracking-widest" style="color:#705a4c;">
+            Lineup Looks
+          </p>
+          <div id="lineup-thumbs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-3 lg:max-h-[540px] lg:overflow-y-auto lg:pr-1"></div>
+        </div>
+
+        <!-- CENTER COLUMN: Large Central Model Viewing Area -->
+        <div class="lg:col-span-6 flex flex-col">
+          <div id="studio-stage" class="studio-stage rounded flex-1 flex flex-col justify-between p-5 md:p-6">
+            <div class="studio-spotlight"></div>
+
+            <!-- Top Mode Switcher (Clearly Separated Views) -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" id="mode-onmodel-btn" class="studio-mode-tab active">
+                  On-Model Preview
+                </button>
+                <button type="button" id="mode-3d-btn" class="studio-mode-tab">
+                  3D Avatar Studio (Three.js)
+                </button>
+              </div>
+              <span id="stage-hud-readout" class="text-[11px] uppercase tracking-widest tabular-nums"
+                style="color:rgba(250,246,238,0.75);">
+                Zoom 100%
+              </span>
+            </div>
+
+            <!-- VIEW A: On-Model Editorial Product Preview (never faked over mannequin) -->
+            <div id="onmodel-viewport" class="onmodel-viewport my-auto">
+              <div id="onmodel-frame" class="onmodel-frame">
+                <img id="stage-outfit-img" src="public/images/products/champagne-sharara-set.jpg"
+                  alt="Champagne Sharara Set" loading="lazy" />
+                <div id="stage-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center"
+                  style="background:#fff1e6; color:#0f3d2e;">
+                  <span class="material-symbols-outlined mb-2" style="font-size:34px; color:#b8975a;">checkroom</span>
+                  <p class="text-lg" style="font-family:'Playfair Display',serif;">IXORA Atelier</p>
+                  <p class="text-xs mt-1" style="color:#454742;">Preview unavailable — open product in shop</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- VIEW B: Actual Three.js 3D Full-Body Female Mannequin & GLB Viewer -->
+            <div id="threejs-viewport" class="hidden my-auto">
+              <div id="threejs-loading" class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs uppercase tracking-widest"
+                style="color:rgba(250,246,238,0.8); pointer-events:none;">
+                <span class="material-symbols-outlined animate-spin" style="font-size:26px; color:#b8975a;">progress_activity</span>
+                <span>Initializing Three.js 3D Studio…</span>
+              </div>
+              <div id="threejs-banner" class="hidden absolute bottom-3 left-3 right-3 px-3 py-2 text-[11px] flex items-center justify-between gap-2"
+                style="background:rgba(8,32,24,0.86); border:1px solid rgba(184,151,90,0.4); color:#faf6ee;">
+                <span id="threejs-banner-text">Base 3D Female Mannequin Active · Add .glb garments in public/models/garments/</span>
+              </div>
+            </div>
+
+            <!-- Bottom Studio Controls: Camera Views + Rotate + Zoom -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+              <!-- Front / Side / Back View Controls (active in 3D Avatar mode) -->
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="view-front" class="showroom-ctrl-btn" disabled title="Front view (3D Avatar mode)">Front</button>
+                <button type="button" id="view-side" class="showroom-ctrl-btn" disabled title="Side view (3D Avatar mode)">Side</button>
+                <button type="button" id="view-back" class="showroom-ctrl-btn" disabled title="Back view (3D Avatar mode)">Back</button>
+              </div>
+
+              <!-- Rotate & Zoom Controls -->
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="ctrl-rot-left" class="showroom-ctrl-btn" title="Rotate Left" aria-label="Rotate Left">
+                  <span class="material-symbols-outlined" style="font-size:17px;">rotate_left</span>
+                </button>
+                <button type="button" id="ctrl-auto-rot" class="showroom-ctrl-btn" title="Auto Rotate" aria-label="Auto Rotate">
+                  <span class="material-symbols-outlined" style="font-size:17px;">360</span>
+                </button>
+                <button type="button" id="ctrl-rot-right" class="showroom-ctrl-btn" title="Rotate Right" aria-label="Rotate Right">
+                  <span class="material-symbols-outlined" style="font-size:17px;">rotate_right</span>
+                </button>
+                <button type="button" id="ctrl-zoom-out" class="showroom-ctrl-btn" title="Zoom Out" aria-label="Zoom Out">
+                  <span class="material-symbols-outlined" style="font-size:17px;">zoom_out</span>
+                </button>
+                <input id="ctrl-zoom-range" type="range" min="85" max="150" value="100"
+                  aria-label="Zoom level" class="w-20 accent-[#b8975a] cursor-pointer" />
+                <button type="button" id="ctrl-zoom-in" class="showroom-ctrl-btn" title="Zoom In" aria-label="Zoom In">
+                  <span class="material-symbols-outlined" style="font-size:17px;">zoom_in</span>
+                </button>
+                <button type="button" id="ctrl-reset" class="showroom-ctrl-btn" title="Reset View" aria-label="Reset View">
+                  <span class="material-symbols-outlined" style="font-size:17px;">restart_alt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p id="studio-caption" class="text-xs mt-3 flex items-center justify-between" style="color:#6b7a72;">
+            <span>On-Model Editorial Preview · Switch to 3D Avatar Studio for full-body 3D mannequin &amp; Front/Side/Back views</span>
+          </p>
+        </div>
+
+        <!-- RIGHT COLUMN: Connected Product Details & Shop This Look -->
+        <div class="lg:col-span-4 flex flex-col justify-between gap-6 p-7 md:p-8 rounded"
+          style="background:#fffdf8; border:1px solid #e4dccb;">
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <span id="detail-category" class="font-label-caps text-label-caps uppercase tracking-[0.18em]"
+                style="color:#0f3d2e;">Ethnic Wear</span>
+              <span class="font-label-caps text-[10px] uppercase tracking-widest px-3 py-1"
+                style="background:#fff1e6; color:#705a4c; border:1px solid #e4dccb;">Sustainable Craft</span>
+            </div>
+
+            <h3 id="detail-name" class="text-3xl leading-tight"
+              style="font-family:'Playfair Display',serif; color:#14261f;">
+              Champagne Sharara Set
+            </h3>
+
+            <div id="detail-price" class="text-2xl font-medium" style="color:#b8975a;">₹12,999</div>
+
+            <p id="detail-desc" class="text-sm md:text-base leading-relaxed" style="color:#454742;">
+              Soft champagne kurta with a sequin-dotted organza dupatta and flared sharara. Light, fluid and made for evening gatherings.
+            </p>
+
+            <!-- Material Details -->
+            <div class="p-4" style="background:#faf6ee; border-left:2px solid #b8975a;">
+              <p class="font-label-caps text-[10px] uppercase tracking-widest mb-1" style="color:#705a4c;">Material &amp; Craft</p>
+              <p id="detail-material" class="text-sm" style="color:#14261f;">Sheer Organza Dupatta &amp; Lightweight Sequin-Dotted Kurta</p>
+            </div>
+
+            <!-- Available Sizes -->
+            <div>
+              <p class="font-label-caps text-[10px] uppercase tracking-widest mb-2" style="color:#705a4c;">Available Sizes</p>
+              <div id="detail-sizes" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Shop This Look CTA -->
+          <div class="pt-4 border-t border-[#e4dccb] space-y-3">
+            <a id="detail-shop-link" href="ixora-shop.html#product-p1"
+              class="w-full inline-flex items-center justify-center gap-2 px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:opacity-90"
+              style="background:#0f3d2e; color:#faf6ee; text-decoration:none;">
+              Shop This Look
+              <span class="material-symbols-outlined" style="font-size:17px;">arrow_forward</span>
+            </a>
+            <a href="ixora-shop.html"
+              class="w-full inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-300"
+              style="border:1px solid #0f3d2e; color:#0f3d2e; text-decoration:none;">
+              Browse Full Boutique
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SHOP CTA — "Shop the Collection" bridge
+  ══════════════════════════════════════════════ -->
+  <section id="shop-cta-section" class="w-full py-28 px-margin-mobile md:px-margin-desktop">
+    <div class="max-w-container-max mx-auto flex flex-col items-center text-center gap-10 relative z-10">
+
+      <p class="font-label-caps text-label-caps tracking-[0.3em] uppercase reveal-up"
+        style="color: rgba(184,151,90,0.75);">
+        The 2026 Collection
+      </p>
+
+      <h2 class="cta-shimmer font-headline-lg text-[clamp(36px,5.5vw,64px)] leading-tight reveal-up"
+        style="font-family:'Playfair Display',serif; letter-spacing:-0.02em; max-width:720px;
+               transition-delay:80ms;">
+        Shop the Collection
+      </h2>
+
+      <p class="text-body-lg max-w-lg reveal-up" style="color:rgba(250,246,238,0.65);
+         font-family:'Inter',sans-serif; transition-delay:160ms;">
+        Sustainable luxury — ethnic wear, bags, jewellery and more. Every piece made with intention.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-5 mt-2 reveal-up" style="transition-delay:240ms;">
+        <a href="ixora-shop.html"
+          class="shop-btn-primary inline-flex items-center gap-3 px-10 py-4 font-label-caps text-label-caps tracking-widest uppercase"
+          style="font-family:'Inter',sans-serif; text-decoration:none;">
+          Browse All Products
+          <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+        </a>
+        <a href="ixora-shop.html#account"
+          class="shop-btn-ghost inline-flex items-center gap-3 px-10 py-4 font-label-caps text-label-caps tracking-widest uppercase"
+          style="font-family:'Inter',sans-serif; text-decoration:none;">
+          <span class="material-symbols-outlined" style="font-size:18px;">person</span>
+          My Account
+        </a>
+      </div>
+
+      <div class="flex gap-12 mt-6 reveal-up" style="transition-delay:320ms;">
+        <div class="text-center">
+          <div class="font-headline-md text-[32px]" style="font-family:'Playfair Display',serif; color:#b8975a;">40+</div>
+          <div class="font-label-caps text-[10px] tracking-widest uppercase mt-1" style="color:rgba(250,246,238,0.5); font-family:'Inter',sans-serif;">Products</div>
+        </div>
+        <div class="w-px" style="background:rgba(184,151,90,0.2);"></div>
+        <div class="text-center">
+          <div class="font-headline-md text-[32px]" style="font-family:'Playfair Display',serif; color:#b8975a;">5</div>
+          <div class="font-label-caps text-[10px] tracking-widest uppercase mt-1" style="color:rgba(250,246,238,0.5); font-family:'Inter',sans-serif;">Categories</div>
+        </div>
+        <div class="w-px" style="background:rgba(184,151,90,0.2);"></div>
+        <div class="text-center">
+          <div class="font-headline-md text-[32px]" style="font-family:'Playfair Display',serif; color:#b8975a;">100%</div>
+          <div class="font-label-caps text-[10px] tracking-widest uppercase mt-1" style="color:rgba(250,246,238,0.5); font-family:'Inter',sans-serif;">Sustainable</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       FOOTER — from ixora_home_page design
+  ══════════════════════════════════════════════ -->
+  <footer class="w-full bg-surface-container-low border-t border-outline-variant/30">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-20
+                grid grid-cols-1 md:grid-cols-4 gap-gutter">
+
+      <!-- Brand col -->
+      <div class="col-span-1 flex flex-col gap-6 reveal-up">
+        <span class="font-headline-md text-headline-md text-on-surface"
+          style="font-family:'Playfair Display',serif;">IXORA</span>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+          Sustainable elegance for the modern conscious consumer.
+        </p>
+      </div>
+
+      <!-- Explore col -->
+      <div class="flex flex-col gap-4 reveal-up" style="transition-delay:80ms;">
+        <h4 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-2">Explore</h4>
+        <a class="font-body-md text-body-md text-on-surface font-semibold hover:text-primary transition-colors"
+          href="#">About</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Contact</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Support</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Shipping</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Privacy</a>
+      </div>
+
+      <!-- Social col -->
+      <div class="flex flex-col gap-4 reveal-up" style="transition-delay:160ms;">
+        <h4 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-2">Social</h4>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Instagram</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Pinterest</a>
+        <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors"
+          href="#">Journal</a>
+      </div>
+
+      <!-- Copyright bar -->
+      <div class="col-span-1 md:col-span-4 mt-12 pt-8 border-t border-outline-variant/20
+                  flex flex-col md:flex-row justify-between items-center">
+        <span class="font-body-md text-body-md text-secondary">
+          © 2024 IXORA Sustainable Elegance. All rights reserved.
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════
+       SCRIPT
+  ══════════════════════════════════════════════ -->
+  <script>
+      (() => {
+        const TOTAL = 240;
+        const FRAME_DIR = 'public/images/ixora-frames/';
+        // Original source resolution — 1280 × 720 (16 : 9)
+        const SRC_W = 1280;
+        const SRC_H = 720;
+
+        function frameSrc(n) {
+          return FRAME_DIR + 'ezgif-frame-' + String(n).padStart(3, '0') + '.jpg';
+        }
+
+        // ── DOM refs ──────────────────────────────────────────────────────
+        const preloader = document.getElementById('preloader');
+        const barFill = document.getElementById('preload-bar-fill');
+        const pctLabel = document.getElementById('preload-pct');
+        const canvas = document.getElementById('scroll-canvas');
+        const ctx = canvas.getContext('2d');
+        const counter = document.getElementById('frame-counter');
+        const track = document.getElementById('progress-track');
+        const scrollHint = document.getElementById('scroll-hint');
+        const scrollSec = document.getElementById('scroll-section');
+
+        // ── Hi-DPI canvas sizing ──────────────────────────────────────────
+        // Sets canvas backing-store to devicePixelRatio × CSS size
+        // and configures high-quality interpolation.
+        function resizeCanvas() {
+          const dpr = window.devicePixelRatio || 1;
+          const cssW = canvas.offsetWidth;
+          const cssH = canvas.offsetHeight;
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+          ctx.scale(dpr, dpr);
+          // High-quality downsampling / upsampling
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          // Repaint current frame at new size
+          if (images[currentFrame] && images[currentFrame].complete) {
+            drawContain(images[currentFrame], cssW, cssH);
+          }
+        }
+
+        // ── object-fit: contain drawing logic ────────────────────────────
+        // Fits the frame inside the canvas without cropping or distorting.
+        // Letterbar/pillarbar areas are transparent (parent bg = #0a0905).
+        function drawContain(img, cssW, cssH) {
+          ctx.clearRect(0, 0, cssW, cssH);
+
+          const scale = Math.min(cssW / SRC_W, cssH / SRC_H);
+          const drawW = SRC_W * scale;
+          const drawH = SRC_H * scale;
+          const offsetX = (cssW - drawW) / 2;
+          const offsetY = (cssH - drawH) / 2;
+
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        }
+
+        // ── Preload all frames ────────────────────────────────────────────
+        const images = new Array(TOTAL);
+        let loaded = 0;
+        let currentFrame = 0;
+        let targetFrame = 0;
+        let rafId = null;
+        let hintHidden = false;
+        let allLoaded = false;
+
+        function onImageLoad() {
+          loaded++;
+          barFill.style.width = ((loaded / TOTAL) * 100).toFixed(1) + '%';
+          pctLabel.textContent = loaded + ' / ' + TOTAL;
+
+          if (loaded === TOTAL) {
+            allLoaded = true;
+            // Size canvas and paint frame 0 before hiding preloader
+            resizeCanvas();
+            drawContain(images[0], canvas.offsetWidth, canvas.offsetHeight);
+
+            setTimeout(() => {
+              preloader.style.opacity = '0';
+              preloader.style.transition = 'opacity 0.7s ease';
+              setTimeout(() => { preloader.style.display = 'none'; }, 700);
+            }, 300);
+          }
+        }
+
+        for (let i = 0; i < TOTAL; i++) {
+          const img = new Image();
+          img.onload = onImageLoad;
+          img.onerror = onImageLoad; // count errors so bar always reaches 100%
+          img.src = frameSrc(i + 1);
+          images[i] = img;
+        }
+
+        // ── Resize handler ────────────────────────────────────────────────
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resizeCanvas, 60);
+        });
+
+        // ── Scroll → frame index ──────────────────────────────────────────
+        function getTargetFrame() {
+          const rect = scrollSec.getBoundingClientRect();
+          const travelPx = scrollSec.offsetHeight - window.innerHeight;
+          const scrolled = -rect.top;
+          const progress = Math.max(0, Math.min(1, scrolled / travelPx));
+          return Math.round(progress * (TOTAL - 1));
+        }
+
+        // ── Render a frame index onto the canvas ──────────────────────────
+        function renderFrame(idx) {
+          if (idx === currentFrame && allLoaded) {
+            // Still repaint on resize even if index unchanged
+          }
+          currentFrame = idx;
+          const img = images[idx];
+          if (img && img.complete && img.naturalWidth) {
+            drawContain(img, canvas.offsetWidth, canvas.offsetHeight);
+          }
+          // HUD
+          counter.textContent = String(idx + 1).padStart(3, '0') + ' / 240';
+          track.style.width = ((idx / (TOTAL - 1)) * 100).toFixed(2) + '%';
+        }
+
+        // ── Scroll listener (RAF-gated) ───────────────────────────────────
+        function onScroll() {
+          if (!allLoaded) return;
+
+          targetFrame = getTargetFrame();
+
+          if (!hintHidden && targetFrame > 0) {
+            hintHidden = true;
+            scrollHint.style.opacity = '0';
+          }
+
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => {
+            renderFrame(targetFrame);
+            rafId = null;
+          });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // ── Reveal-up observer for footer elements ────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+          const obs = new IntersectionObserver((entries, o) => {
+            entries.forEach(e => {
+              if (e.isIntersecting) { e.target.classList.add('active'); o.unobserve(e.target); }
+            });
+          }, { threshold: 0.15 });
+          document.querySelectorAll('.reveal-up').forEach(el => obs.observe(el));
+
+          // ── Mobile hamburger toggle ──────────────────────────────────────
+          const hamburger  = document.getElementById('nav-hamburger');
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (hamburger && mobileMenu) {
+            hamburger.addEventListener('click', () => {
+              const isOpen = mobileMenu.style.maxHeight !== '0px' && mobileMenu.style.maxHeight !== '';
+              mobileMenu.style.maxHeight = isOpen ? '0' : mobileMenu.scrollHeight + 'px';
+              hamburger.setAttribute('aria-expanded', String(!isOpen));
+            });
+            mobileMenu.querySelectorAll('a').forEach(a => {
+              a.addEventListener('click', () => {
+                mobileMenu.style.maxHeight = '0';
+                hamburger.setAttribute('aria-expanded', 'false');
+              });
+            });
+          }
+        });
+
+      })();
+  </script>
+
+  <!-- ══════════════════════════════════════════════
+       IXORA VIRTUAL FASHION STUDIO CONTROLLER
+       - All 37 real IXORA products from ixora-shop.html
+       - External GLB asset-loading system (avatar + garments) with HEAD check & loading/error UI
+       - Skeleton & body rig compatibility validation before attaching 3D garments
+       - Separate On-Model Preview fallback (never fakes flat images onto 3D mannequin)
+  ══════════════════════════════════════════════ -->
+  <script type="module">
+    const IMG_BASE = 'public/images/products/';
+
+    const IXORA_3D_ASSETS = {
+      avatarUrl: 'public/models/ixora-female-avatar.glb',
+      garmentsDir: 'public/models/garments/',
+      requiredRigProfile: 'ixora-female-v1',
+      minBoneMatchRatio: 0.6
+    };
+
+    // All 37 real products from ixora-shop.html mapped into the 4 Studio Categories
+    const STUDIO_OUTFITS = {
+      'Ethnic Wear': [
+        { id:'p1', name:'Champagne Sharara Set', category:'Ethnic Wear', price:12999, image:'champagne-sharara-set.jpg', sizes:['S','M','L','XL'], material:'Sheer Organza Dupatta & Lightweight Sequin-Dotted Kurta', desc:'Soft champagne kurta with a sequin-dotted organza dupatta and flared sharara. Light, fluid and made for evening gatherings.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p1.glb' },
+        { id:'p3', name:'Patchwork Floral Lehenga', category:'Ethnic Wear', price:21999, image:'patchwork-lehenga.jpg', sizes:['S','M','L','XL'], material:'Artisanal Panelled Silk Blend, Embroidered Sage & Pearl Drops', desc:'Panelled floral skirt in teal, crimson and gold with an embroidered sage blouse finished with pearl drops.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p3.glb' },
+        { id:'p4', name:'Plum Ombré Suit', category:'Ethnic Wear', price:16999, image:'plum-ombre-suit.jpg', sizes:['S','M','L','XL'], material:'Ombré-Dyed Viscose Silk with Hand-Set Pearl Embellishments', desc:'Plum-to-lilac ombré kurta with hand-set pearl work, flared bottoms and a sheer embellished dupatta.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p4.glb' },
+        { id:'p5', name:'Sage Peplum Lehenga', category:'Ethnic Wear', price:18999, image:'sage-peplum-lehenga.jpg', sizes:['S','M','L'], material:'Floral-Embroidered Ivory Skirt & Tasselled Net Dupatta', desc:'Sage peplum top with bell sleeves, ivory floral-embroidered skirt and a tasselled net dupatta. Made for weddings and festive occasions.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p5.glb' },
+        { id:'p6', name:'Ivory Mirrorwork Anarkali', category:'Ethnic Wear', price:19499, image:'ivory-mirrorwork-anarkali.jpg', sizes:['S','M','L','XL'], material:'Layered Ivory Georgette with Hand-Applied Mirrorwork Trim', desc:'Layered ivory anarkali with mirror-work neckline and hem, trailing drape panels and flared cuffs.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p6.glb' },
+        { id:'n6', name:'Sapphire Tiered Choker', category:'Necklaces', price:6499, image:'sapphire-tiered-choker.jpg', sizes:['One size'], material:'Gold-Tone Draped Chains & Blue Teardrop Stones', desc:'Statement gold choker with draped chains, blue teardrop stones and crystal motifs.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n6.glb' },
+        { id:'n7', name:'Garnet Blossom Choker', category:'Necklaces', price:4299, image:'garnet-blossom-choker.jpg', sizes:['One size'], material:'Fine Gold Wire, Crystal Flowers & Garnet-Coloured Stones', desc:'Fine gold choker with crystal flowers, garnet-coloured stones and pearl drops, made to pair with festive wear.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n7.glb' },
+        { id:'r1', name:'Pearl Blossom Bracelet', category:'Bracelets', price:3499, image:'pearl-blossom-bracelet.jpg', sizes:['Adjustable'], material:'Gold-Wire Band, Carved Shell Flowers & Freshwater Pearls', desc:'Gold-wire bracelet with carved shell flowers, freshwater pearls and crystal accents. A bridal favourite.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r1.glb' }
+      ],
+      'Elegant Dresses': [
+        { id:'p6', name:'Ivory Mirrorwork Anarkali', category:'Ethnic Wear', price:19499, image:'ivory-mirrorwork-anarkali.jpg', sizes:['S','M','L','XL'], material:'Layered Ivory Georgette with Hand-Applied Mirrorwork Trim', desc:'Layered ivory anarkali with mirror-work neckline and hem, trailing drape panels and flared cuffs.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p6.glb' },
+        { id:'n2', name:'Rose Gold Blossom Set', category:'Necklaces', price:5999, image:'rose-gold-blossom-set.jpg', sizes:['One size'], material:'Rose Gold Alloy with Crystal Flower & Swirl Links', desc:'Rose gold necklace with crystal flower and swirl links, with matching drop earrings.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n2.glb' },
+        { id:'n3', name:'Rose Quartz Vine Necklace', category:'Necklaces', price:4499, image:'rose-quartz-vine-necklace.jpg', sizes:['One size'], material:'Rose Gold Vine, Pink Crystal Blossoms & Seed Pearls', desc:'Rose gold vine necklace with pink crystal blossoms, seed pearls and a pear-cut pink drop. Matching earrings shown.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n3.glb' },
+        { id:'n4', name:'Pearl Butterfly Drape Necklace', category:'Necklaces', price:4999, image:'pearl-butterfly-drape-necklace.jpg', sizes:['One size'], material:'Layered Gold Chains, Shell Butterfly & Freshwater Pearls', desc:'Layered gold chains with pearls, crystal leaves, a shell butterfly and a long pearl drop.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n4.glb' },
+        { id:'n5', name:'Blossom and Star Pendant', category:'Necklaces', price:2999, image:'blossom-star-pendant.jpg', sizes:['One size'], material:'Rose Gold Chain, Pink Crystal Flowers & Rose Quartz Drop', desc:'Delicate rose gold chain with pink crystal flowers, a crescent, tiny stars and a rose quartz drop.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n5.glb' },
+        { id:'n8', name:'Lilac Butterfly Choker', category:'Necklaces', price:2499, image:'lilac-butterfly-choker.jpg', sizes:['One size'], material:'Gold-Tone Chain, Lilac Flowers & Crystal Butterfly', desc:'Gold-tone choker with lilac flowers, a crystal butterfly centre and draped chains.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n8.glb' },
+        { id:'f4', name:'Crystal Satin Mules', category:'Footwear', price:3499, image:'crystal-satin-mules.jpg', sizes:['5','6','7','8'], material:'Cream Satin Upper with Crystal Leaf Ornament', desc:'Cream satin pointed mules with a crystal leaf ornament and a slim heel.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f4.glb' },
+        { id:'f5', name:'Pleated Mauve Mules', category:'Footwear', price:2499, image:'pleated-mauve-mules.jpg', sizes:['5','6','7','8'], material:'Mauve Pleated Satin & Faceted Block Heel', desc:'Mauve pleated satin mules on a faceted block heel.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f5.glb' },
+        { id:'f6', name:'Burgundy Satin Bow Heels', category:'Footwear', price:3299, image:'burgundy-satin-bow-heels.jpg', sizes:['5','6','7','8'], material:'Burgundy Satin Upper with Tailored Toe Bow', desc:'Burgundy satin kitten-heel slingbacks with a bow on the toe.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f6.glb' },
+        { id:'f7', name:'Patent Bow Slingbacks', category:'Footwear', price:3799, image:'patent-bow-slingbacks.jpg', sizes:['5','6','7','8'], material:'Glossy Burgundy Patent Finish & Slim Heel', desc:'Glossy burgundy patent slingbacks with a slim heel and a bow detail.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f7.glb' }
+      ],
+      'Casual Wear': [
+        { id:'p2', name:'Boho Fusion Co-ord', category:'Clothing', price:7499, image:'boho-fusion-coord.jpg', sizes:['S','M','L'], material:'Ribbed Ivory Cotton Knit & Embroidered Woven Shrug', desc:'Ribbed ivory crop top, printed long shrug and wide-leg trousers with border embroidery. Easy to style for the street or a festive day out.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p2.glb' },
+        { id:'b1', name:'Be Happy Canvas Tote', category:'Bags', price:1999, image:'be-happy-canvas-tote.jpg', sizes:['One size'], material:'Heavyweight Cream Cotton Canvas & Leather Handles', desc:'Cream canvas tote with embroidered cats, leather handles, chain details and a plush charm. Roomy enough for daily essentials.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b1.glb' },
+        { id:'b2', name:'Hand-Tooled Leather Backpack', category:'Bags', price:8999, image:'tooled-leather-backpack.jpg', sizes:['One size'], material:'Blue-Grey Leather & Hand-Carved Tan Straps', desc:'Soft blue-grey leather backpack with hand-carved tan leather straps, a buckle closure and tassel detail.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b2.glb' },
+        { id:'b3', name:'Floral Crochet Handbag', category:'Bags', price:2999, image:'floral-crochet-handbag.jpg', sizes:['One size'], material:'Hand-Crocheted Beige Cotton & 3D Floral Appliqué', desc:'Hand-crocheted beige handbag with an open-weave body, scalloped edge and 3D flower and leaf appliqué.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b3.glb' },
+        { id:'b4', name:'Knotted Rope Handbag', category:'Bags', price:3999, image:'knotted-rope-handbag.jpg', sizes:['One size'], material:'Interlocking Cotton Rope & Gold Medallion', desc:'Cotton rope bag with an interlocking knot design, gold medallion and a soft lined interior.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b4.glb' },
+        { id:'b5', name:'Emerald Leaf Crochet Bag', category:'Bags', price:4499, image:'emerald-leaf-crochet-bag.jpg', sizes:['One size'], material:'Hand-Crocheted Emerald & Ivory Cotton Yarn, Gold-Tone Fittings', desc:'Emerald and ivory crochet bag with a leaf and spiral pattern, gold-tone handle fittings and a tassel charm.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b5.glb' },
+        { id:'b6', name:'Vintage Canvas Backpack', category:'Bags', price:3499, image:'vintage-canvas-backpack.jpg', sizes:['One size'], material:'Washed Brown Canvas & Leather-Trim Buckles', desc:'Washed brown canvas backpack with leather-trim buckles, front pockets and a drawstring flap.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b6.glb' },
+        { id:'b8', name:'Granny Square Triangle Bag', category:'Bags', price:3299, image:'granny-square-triangle-bag.jpg', sizes:['One size'], material:'Hand-Crocheted Cotton Yarn & Wooden Handles', desc:'Crochet granny-square bag with wooden handles, beads and a tassel. Available in ivory and caramel.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b8.glb' },
+        { id:'b9', name:'Suede Fringe Tote', category:'Bags', price:6499, image:'suede-fringe-tote.jpg', sizes:['One size'], material:'Brown & Teal Suede with Embroidered Panel & Fringe', desc:'Brown and teal suede tote with embroidered panel, studs and a long leather fringe.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b9.glb' },
+        { id:'f1', name:'Boho Buckle Heels', category:'Footwear', price:3999, image:'boho-buckle-heels.jpg', sizes:['5','6','7','8'], material:'Woven Geometric Embroidery & Ankle Strap', desc:'Pointed-toe kitten heels in woven geometric embroidery with a buckle detail and ankle strap.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f1.glb' },
+        { id:'f3', name:'Camel Twist Mules', category:'Footwear', price:1999, image:'camel-twist-mules.jpg', sizes:['5','6','7','8'], material:'Soft Camel Vegan-Friendly Suede Finish', desc:'Flat pointed-toe mules in soft camel with a twisted cut-out vamp. Easy everyday luxury.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f3.glb' }
+      ],
+      'Luxury Collection': [
+        { id:'p3', name:'Patchwork Floral Lehenga', category:'Ethnic Wear', price:21999, image:'patchwork-lehenga.jpg', sizes:['S','M','L','XL'], material:'Artisanal Panelled Silk Blend, Embroidered Sage & Pearl Drops', desc:'Panelled floral skirt in teal, crimson and gold with an embroidered sage blouse finished with pearl drops.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/p3.glb' },
+        { id:'n1', name:'Gold Wave Choker', category:'Necklaces', price:14999, image:'gold-wave-choker.jpg', sizes:['One size'], material:'Gold-Plated Brass with Pavé-Set Teardrop Pendant', desc:'Sleek gold choker with flowing double lines and a pavé-set teardrop pendant. Presented in a keepsake box.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/n1.glb' },
+        { id:'b7', name:'Sculpted Ivory Tote', category:'Bags', price:9499, image:'sculpted-ivory-tote.jpg', sizes:['One size'], material:'Supple Ivory Leather & Gold Geometric Clasp', desc:'Minimal ivory leather tote with sweeping handles and a gold geometric clasp.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/b7.glb' },
+        { id:'r2', name:'Pearl Crystal Drop Bracelet', category:'Bracelets', price:1999, image:'pearl-crystal-drop-bracelet.jpg', sizes:['Adjustable'], material:'Gold Link Chain, Pearls & Crystal Accents', desc:'Gold link bracelet set with pearls and crystals, finished with a single pearl drop.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r2.glb' },
+        { id:'r3', name:'Rose Gold Cube Bracelet', category:'Bracelets', price:2799, image:'rose-gold-cube-bracelet.jpg', sizes:['Adjustable'], material:'Rose Gold Cube Links & Floating Crystals', desc:'Rose gold cube links holding floating crystals, with a toggle clasp.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r3.glb' },
+        { id:'r4', name:'Opal Bead Blossom Bracelet', category:'Bracelets', price:1499, image:'opal-bead-blossom-bracelet.jpg', sizes:['Adjustable'], material:'Milky Opal-Style Beads & Crystal Flower Charm', desc:'Milky opal-style beads with a crystal flower charm and a bead drop. Stretch fit.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r4.glb' },
+        { id:'r5', name:'Golden Charm Bracelet', category:'Bracelets', price:2299, image:'golden-charm-bracelet.jpg', sizes:['Adjustable'], material:'Gold Snake Chain, Enamel Flower Beads & Butterfly', desc:'Gold snake-chain bracelet with enamel flower beads, a crystal butterfly and heart charms.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r5.glb' },
+        { id:'r6', name:'Crystal Vine Bracelet', category:'Bracelets', price:2599, image:'crystal-vine-bracelet.jpg', sizes:['Adjustable'], material:'Gold Vine Frame with Crystal Flowers & Leaves', desc:'Gold vine bracelet with crystal flowers and leaves, with an adjustable chain.', rigType:'accessory', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/r6.glb' },
+        { id:'f2', name:'Sage Vine Mules', category:'Footwear', price:4499, image:'sage-vine-mules.jpg', sizes:['5','6','7','8'], material:'Sage Upper, Copper Vine Embroidery & Sculpted Wood Heel', desc:'Sage green mules with hand-finished copper vine embroidery and a sculpted wooden heel.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f2.glb' },
+        { id:'f8', name:'Blush Embellished Slingbacks', category:'Footwear', price:5499, image:'blush-embellished-slingbacks.jpg', sizes:['5','6','7','8'], material:'Hand-Beaded Floral Satin Upper & Scalloped Trim', desc:'Blush block-heel slingbacks with floral beadwork and a scalloped edge. Made for weddings and festive occasions.', rigType:'skinned', rigProfile:'ixora-female-v1', garmentGlb:'public/models/garments/f8.glb' }
+      ]
+    };
+
+    const onModelViewport = document.getElementById('onmodel-viewport');
+    const onModelFrame    = document.getElementById('onmodel-frame');
+    const stageImg        = document.getElementById('stage-outfit-img');
+    const stageFallback   = document.getElementById('stage-fallback');
+    const threeViewport   = document.getElementById('threejs-viewport');
+    const threeLoading    = document.getElementById('threejs-loading');
+    const threeBanner     = document.getElementById('threejs-banner');
+    const threeBannerTxt  = document.getElementById('threejs-banner-text');
+
+    const modeOnModelBtn  = document.getElementById('mode-onmodel-btn');
+    const mode3dBtn       = document.getElementById('mode-3d-btn');
+    const stageHud        = document.getElementById('stage-hud-readout');
+    const studioStatus    = document.getElementById('studio-asset-status');
+    const studioCaption   = document.getElementById('studio-caption');
+
+    const detailCat       = document.getElementById('detail-category');
+    const detailName      = document.getElementById('detail-name');
+    const detailPrice     = document.getElementById('detail-price');
+    const detailDesc      = document.getElementById('detail-desc');
+    const detailMat       = document.getElementById('detail-material');
+    const detailSizes     = document.getElementById('detail-sizes');
+    const detailLink      = document.getElementById('detail-shop-link');
+    const thumbsBox       = document.getElementById('lineup-thumbs');
+    const indexPill       = document.getElementById('outfit-index-pill');
+
+    const viewFrontBtn    = document.getElementById('view-front');
+    const viewSideBtn     = document.getElementById('view-side');
+    const viewBackBtn     = document.getElementById('view-back');
+    const zoomRange       = document.getElementById('ctrl-zoom-range');
+    const autoRotBtn      = document.getElementById('ctrl-auto-rot');
+
+    let activeCategory = 'Ethnic Wear';
+    let activeIndex    = 0;
+    let studioMode     = 'onmodel';
+    let onModelZoom    = 1;
+    let onModelTiltY   = 0;
+    let autoRotate3D   = false;
+    let threeState     = null;
+
+    const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    function setBanner(msg, tone = 'info') {
+      const colors = {
+        info:  { bg:'rgba(8,32,24,0.9)',  bd:'rgba(184,151,90,0.45)', tx:'#faf6ee' },
+        warn:  { bg:'rgba(58,42,16,0.92)', bd:'rgba(184,151,90,0.75)', tx:'#fff1e6' },
+        error: { bg:'rgba(88,18,18,0.92)', bd:'rgba(255,160,150,0.65)', tx:'#ffdad6' },
+        ok:    { bg:'rgba(15,61,46,0.92)', bd:'rgba(184,151,90,0.8)',  tx:'#faf6ee' }
+      }[tone] || {};
+      threeBanner.style.background = colors.bg;
+      threeBanner.style.borderColor = colors.bd;
+      threeBanner.style.color = colors.tx;
+      threeBannerTxt.textContent = msg;
+      threeBanner.classList.remove('hidden');
+    }
+
+    async function assetExists(url) {
+      if (!url) return false;
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function inspectRig(root) {
+      const boneNames = new Set();
+      const skinnedMeshes = [];
+      root.traverse(obj => {
+        if (obj.isSkinnedMesh && obj.skeleton) {
+          skinnedMeshes.push(obj);
+          obj.skeleton.bones.forEach(b => {
+            if (b && b.name) boneNames.add(b.name.toLowerCase());
+          });
+        }
+      });
+      return {
+        hasSkeleton: skinnedMeshes.length > 0 && boneNames.size > 0,
+        boneNames,
+        skinnedMeshes,
+        rigProfile: (root.userData && root.userData.rigProfile) || null
+      };
+    }
+
+    function validateGarmentRigCompatibility(garmentScene, outfit, avatarRig) {
+      const garmentRig = inspectRig(garmentScene);
+
+      if (outfit.rigProfile && outfit.rigProfile !== IXORA_3D_ASSETS.requiredRigProfile) {
+        return { ok: false, reason: `Rig profile mismatch (${outfit.rigProfile} != ${IXORA_3D_ASSETS.requiredRigProfile}).` };
+      }
+
+      if (garmentRig.hasSkeleton) {
+        if (!avatarRig || !avatarRig.hasSkeleton) {
+          return {
+            ok: false,
+            reason: `Rigged garment (${outfit.garmentGlb}) requires external rigged avatar at ${IXORA_3D_ASSETS.avatarUrl}.`
+          };
+        }
+        let matches = 0;
+        garmentRig.boneNames.forEach(b => { if (avatarRig.boneNames.has(b)) matches++; });
+        const ratio = garmentRig.boneNames.size ? matches / garmentRig.boneNames.size : 0;
+        if (ratio < IXORA_3D_ASSETS.minBoneMatchRatio) {
+          return {
+            ok: false,
+            reason: `Skeleton mismatch (${Math.round(ratio * 100)}% bone match < ${Math.round(IXORA_3D_ASSETS.minBoneMatchRatio * 100)}% required).`
+          };
+        }
+      } else if (outfit.rigType === 'skinned') {
+        return {
+          ok: false,
+          reason: `Garment GLB (${outfit.garmentGlb}) has no skeleton rig for full-body avatar draping.`
+        };
+      }
+
+      return { ok: true, garmentRig };
+    }
+
+    function updateOnModelTransform() {
+      onModelFrame.style.transform = `scale(${onModelZoom.toFixed(2)}) rotateY(${onModelTiltY}deg)`;
+      if (studioMode === 'onmodel') stageHud.textContent = `Zoom ${Math.round(onModelZoom * 100)}%`;
+    }
+
+    function renderThumbs() {
+      const list = STUDIO_OUTFITS[activeCategory] || [];
+      thumbsBox.innerHTML = list.map((item, idx) => `
+        <button type="button" data-outfit-idx="${idx}"
+          class="lineup-thumb p-2 text-left flex lg:flex-col items-center lg:items-stretch gap-2.5 ${idx === activeIndex ? 'active' : ''}"
+          aria-label="Select ${item.name}">
+          <div class="w-12 lg:w-full aspect-[3/4] overflow-hidden bg-[#f4dfcb] flex-shrink-0">
+            <img src="${IMG_BASE + item.image}" alt="${item.name}" loading="lazy"
+              class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-medium truncate" style="color:#14261f;">${item.name}</p>
+            <p class="text-[11px]" style="color:#b8975a;">${formatINR(item.price)}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectOutfit(idx) {
+      const list = STUDIO_OUTFITS[activeCategory] || [];
+      if (!list.length) return;
+      activeIndex = ((idx % list.length) + list.length) % list.length;
+      const item = list[activeIndex];
+
+      stageFallback.classList.add('hidden');
+      stageImg.classList.remove('hidden');
+      stageImg.src = IMG_BASE + item.image;
+      stageImg.alt = item.name;
+      stageImg.onerror = () => {
+        stageImg.classList.add('hidden');
+        stageFallback.classList.remove('hidden');
+      };
+
+      detailCat.textContent   = item.category;
+      detailName.textContent  = item.name;
+      detailPrice.textContent = formatINR(item.price);
+      detailDesc.textContent  = item.desc;
+      detailMat.textContent   = item.material;
+      detailSizes.innerHTML   = item.sizes.map(s => `<span class="size-pill">${s}</span>`).join('');
+      detailLink.href         = 'ixora-shop.html#product-' + item.id;
+      indexPill.textContent   = `${activeIndex + 1} / ${list.length}`;
+
+      if (studioMode === '3d' && threeState) loadGarmentIntoThree(item);
+      renderThumbs();
+    }
+
+    function buildSculptedFemaleMannequin(THREE) {
+      const group = new THREE.Group();
+      const porcelain = new THREE.MeshStandardMaterial({ color: 0xf4ece1, roughness: 0.42, metalness: 0.06 });
+      const goldTrim  = new THREE.MeshStandardMaterial({ color: 0xb8975a, roughness: 0.28, metalness: 0.78 });
+
+      const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.08, 48), new THREE.MeshStandardMaterial({ color: 0x0b291f, roughness: 0.5, metalness: 0.2 }));
+      plinth.position.y = 0.04;
+      group.add(plinth);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.63, 0.012, 12, 64), goldTrim);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.082;
+      group.add(ring);
+
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 0.92, 16), goldTrim);
+      pole.position.y = 0.5;
+      group.add(pole);
+
+      [-0.095, 0.095].forEach(x => {
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.052, 0.46, 20), porcelain);
+        thigh.position.set(x, 0.72, 0);
+        group.add(thigh);
+        const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.032, 0.44, 20), porcelain);
+        calf.position.set(x, 0.3, 0);
+        group.add(calf);
+      });
+
+      const profile = [
+        new THREE.Vector2(0.00, 0.92), new THREE.Vector2(0.17, 0.96),
+        new THREE.Vector2(0.18, 1.05), new THREE.Vector2(0.115, 1.18),
+        new THREE.Vector2(0.155, 1.33), new THREE.Vector2(0.165, 1.43),
+        new THREE.Vector2(0.055, 1.50), new THREE.Vector2(0.048, 1.58),
+        new THREE.Vector2(0.00, 1.59)
+      ];
+      const torso = new THREE.Mesh(new THREE.LatheGeometry(profile, 36), porcelain);
+      torso.scale.set(1.08, 1, 0.76);
+      group.add(torso);
+
+      const waistBand = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.007, 10, 40), goldTrim);
+      waistBand.rotation.x = Math.PI / 2;
+      waistBand.scale.set(1.08, 0.76, 1);
+      waistBand.position.y = 1.18;
+      group.add(waistBand);
+
+      [-1, 1].forEach(dir => {
+        const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 16), goldTrim);
+        shoulder.position.set(dir * 0.195, 1.43, 0);
+        group.add(shoulder);
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.033, 0.28, 16), porcelain);
+        upperArm.position.set(dir * 0.23, 1.29, 0);
+        upperArm.rotation.z = dir * 0.14;
+        group.add(upperArm);
+        const foreArm = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.024, 0.26, 16), porcelain);
+        foreArm.position.set(dir * 0.26, 1.04, 0.03);
+        foreArm.rotation.z = dir * 0.06;
+        foreArm.rotation.x = -0.18;
+        group.add(foreArm);
+      });
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 24), porcelain);
+      head.scale.set(0.88, 1.14, 0.94);
+      head.position.y = 1.69;
+      group.add(head);
+
+      return group;
+    }
+
+    async function initThreeStudio() {
+      if (threeState) return threeState;
+      threeLoading.classList.remove('hidden');
+      threeLoading.querySelector('span:last-child').textContent = 'Checking 3D avatar GLB & loading Three.js…';
+
+      try {
+        const THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+        const { OrbitControls } = await import('https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+        const { GLTFLoader }    = await import('https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+
+        const w = threeViewport.clientWidth || 560;
+        const h = threeViewport.clientHeight || 460;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 50);
+        camera.position.set(0, 1.18, 3.15);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        threeViewport.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xfaf6ee, 1.15));
+        const keyLight = new THREE.DirectionalLight(0xfff1e6, 2.0);
+        keyLight.position.set(2.5, 4, 3);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0xb8975a, 1.25);
+        rimLight.position.set(-2.5, 2.5, -2.5);
+        scene.add(rimLight);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.target.set(0, 0.96, 0);
+        controls.minDistance = 1.8;
+        controls.maxDistance = 4.6;
+        controls.maxPolarAngle = Math.PI * 0.56;
+
+        const loader = new GLTFLoader();
+        let avatarRoot = null;
+        let avatarRig = { hasSkeleton: false, boneNames: new Set(), skinnedMeshes: [] };
+
+        const hasAvatarGlb = await assetExists(IXORA_3D_ASSETS.avatarUrl);
+        if (hasAvatarGlb) {
+          try {
+            const gltf = await loader.loadAsync(IXORA_3D_ASSETS.avatarUrl);
+            avatarRoot = gltf.scene;
+            avatarRig = inspectRig(avatarRoot);
+          } catch (e) {
+            avatarRoot = buildSculptedFemaleMannequin(THREE);
+            setBanner(`Error loading ${IXORA_3D_ASSETS.avatarUrl} — using procedural 3D mannequin.`, 'error');
+          }
+        } else {
+          avatarRoot = buildSculptedFemaleMannequin(THREE);
+          setBanner(`Avatar GLB missing (${IXORA_3D_ASSETS.avatarUrl}) — displaying procedural 3D female mannequin.`, 'warn');
+        }
+        scene.add(avatarRoot);
+
+        threeLoading.classList.add('hidden');
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (studioMode === '3d') {
+            controls.autoRotate = autoRotate3D;
+            controls.autoRotateSpeed = 1.8;
+            controls.update();
+            renderer.render(scene, camera);
+          }
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+          if (!threeViewport.clientWidth) return;
+          camera.aspect = threeViewport.clientWidth / threeViewport.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(threeViewport.clientWidth, threeViewport.clientHeight);
+        });
+
+        threeState = { THREE, scene, camera, controls, loader, avatarRig, hasAvatarGlb, garmentGroup: null };
+        return threeState;
+      } catch (err) {
+        threeLoading.innerHTML = '<span>3D WebGL unavailable — switch to On-Model Preview</span>';
+        return null;
+      }
+    }
+
+    async function loadGarmentIntoThree(outfit) {
+      if (!threeState) return;
+      const { loader, scene, avatarRig, garmentGroup } = threeState;
+      if (garmentGroup) { scene.remove(garmentGroup); threeState.garmentGroup = null; }
+
+      threeLoading.classList.remove('hidden');
+      threeLoading.querySelector('span:last-child').textContent = `Checking ${outfit.id}.glb…`;
+
+      const exists = await assetExists(outfit.garmentGlb);
+      if (!exists) {
+        threeLoading.classList.add('hidden');
+        setBanner(
+          `Garment GLB missing (${outfit.garmentGlb}). Showing base 3D mannequin — switch to On-Model Preview for product photography.`,
+          'warn'
+        );
+        return;
+      }
+
+      try {
+        threeLoading.querySelector('span:last-child').textContent = `Loading ${outfit.name} 3D mesh…`;
+        const gltf = await loader.loadAsync(outfit.garmentGlb);
+        const check = validateGarmentRigCompatibility(gltf.scene, outfit, avatarRig);
+        threeLoading.classList.add('hidden');
+
+        if (!check.ok) {
+          setBanner(`Incompatible 3D garment: ${check.reason}`, 'error');
+          return;
+        }
+
+        threeState.garmentGroup = gltf.scene;
+        scene.add(gltf.scene);
+        setBanner(`3D Garment Active: ${outfit.name} (rig verified)`, 'ok');
+      } catch (e) {
+        threeLoading.classList.add('hidden');
+        setBanner(`Failed to parse ${outfit.garmentGlb} — use On-Model Preview as fallback.`, 'error');
+      }
+    }
+
+    async function setStudioMode(mode) {
+      studioMode = mode;
+      const is3D = mode === '3d';
+      modeOnModelBtn.classList.toggle('active', !is3D);
+      mode3dBtn.classList.toggle('active', is3D);
+      onModelViewport.classList.toggle('hidden', is3D);
+      threeViewport.classList.toggle('hidden', !is3D);
+      [viewFrontBtn, viewSideBtn, viewBackBtn].forEach(b => { b.disabled = !is3D; });
+
+      if (is3D) {
+        studioStatus.textContent = 'Three.js 3D Avatar Studio Active';
+        stageHud.textContent = '3D Orbit · Drag to Rotate';
+        studioCaption.innerHTML = '<span>3D Avatar Studio (Three.js) · Drag to orbit 360°, scroll to zoom, or use Front / Side / Back views</span>';
+        const st = await initThreeStudio();
+        if (st) {
+          const item = (STUDIO_OUTFITS[activeCategory] || [])[activeIndex];
+          if (item) loadGarmentIntoThree(item);
+        }
+      } else {
+        studioStatus.textContent = 'On-Model Preview · 3D Avatar Ready';
+        studioCaption.innerHTML = '<span>On-Model Editorial Preview · Switch to 3D Avatar Studio for full-body 3D mannequin &amp; Front/Side/Back views</span>';
+        updateOnModelTransform();
+      }
+    }
+
+    modeOnModelBtn.addEventListener('click', () => setStudioMode('onmodel'));
+    mode3dBtn.addEventListener('click', () => setStudioMode('3d'));
+
+    document.querySelectorAll('[data-lineup-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.lineupCat;
+        activeIndex = 0;
+        document.querySelectorAll('[data-lineup-cat]').forEach(b => b.classList.toggle('active', b === btn));
+        selectOutfit(0);
+      });
+    });
+
+    document.getElementById('outfit-prev').addEventListener('click', () => selectOutfit(activeIndex - 1));
+    document.getElementById('outfit-next').addEventListener('click', () => selectOutfit(activeIndex + 1));
+    thumbsBox.addEventListener('click', e => {
+      const btn = e.target.closest('[data-outfit-idx]');
+      if (btn) selectOutfit(Number(btn.dataset.outfitIdx));
+    });
+
+    function setCameraView(x, y, z) {
+      if (!threeState) return;
+      autoRotate3D = false;
+      autoRotBtn.classList.remove('active');
+      threeState.camera.position.set(x, y, z);
+      threeState.controls.target.set(0, 0.96, 0);
+      threeState.controls.update();
+    }
+    viewFrontBtn.addEventListener('click', () => setCameraView(0, 1.18, 3.15));
+    viewSideBtn.addEventListener('click',  () => setCameraView(3.15, 1.18, 0));
+    viewBackBtn.addEventListener('click',  () => setCameraView(0, 1.18, -3.15));
+
+    document.getElementById('ctrl-rot-left').addEventListener('click', () => {
+      if (studioMode === '3d' && threeState) {
+        const pos = threeState.camera.position;
+        const a = -Math.PI / 6;
+        pos.set(pos.x * Math.cos(a) - pos.z * Math.sin(a), pos.y, pos.x * Math.sin(a) + pos.z * Math.cos(a));
+        threeState.controls.update();
+      } else {
+        onModelTiltY = Math.max(-18, onModelTiltY - 6);
+        updateOnModelTransform();
+      }
+    });
+    document.getElementById('ctrl-rot-right').addEventListener('click', () => {
+      if (studioMode === '3d' && threeState) {
+        const pos = threeState.camera.position;
+        const a = Math.PI / 6;
+        pos.set(pos.x * Math.cos(a) - pos.z * Math.sin(a), pos.y, pos.x * Math.sin(a) + pos.z * Math.cos(a));
+        threeState.controls.update();
+      } else {
+        onModelTiltY = Math.min(18, onModelTiltY + 6);
+        updateOnModelTransform();
+      }
+    });
+    autoRotBtn.addEventListener('click', () => {
+      if (studioMode !== '3d') setStudioMode('3d');
+      autoRotate3D = !autoRotate3D;
+      autoRotBtn.classList.toggle('active', autoRotate3D);
+    });
+
+    function applyZoomPct(pct) {
+      const clamped = Math.max(85, Math.min(150, pct));
+      zoomRange.value = clamped;
+      if (studioMode === '3d' && threeState) {
+        threeState.camera.position.setLength(3.15 / (clamped / 100));
+        threeState.controls.update();
+        stageHud.textContent = `3D Zoom ${clamped}%`;
+      } else {
+        onModelZoom = clamped / 100;
+        updateOnModelTransform();
+      }
+    }
+    document.getElementById('ctrl-zoom-in').addEventListener('click', () => applyZoomPct(Number(zoomRange.value) + 10));
+    document.getElementById('ctrl-zoom-out').addEventListener('click', () => applyZoomPct(Number(zoomRange.value) - 10));
+    zoomRange.addEventListener('input', () => applyZoomPct(Number(zoomRange.value)));
+    document.getElementById('ctrl-reset').addEventListener('click', () => {
+      onModelZoom = 1; onModelTiltY = 0; zoomRange.value = 100;
+      autoRotate3D = false; autoRotBtn.classList.remove('active');
+      if (studioMode === '3d' && threeState) { setCameraView(0, 1.18, 3.15); stageHud.textContent = '3D Orbit · Reset'; }
+      else updateOnModelTransform();
+    });
+
+    selectOutfit(0);
+    updateOnModelTransform();
+  </script>
+
+</body>
+
+</html>
